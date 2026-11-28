@@ -794,6 +794,8 @@ main .btn:hover {
   background-color: #1b1b1f;
   box-shadow: var(--shadow-2);
   font-family: var(--font-mono);
+  position: relative;
+  z-index: 2;
 }
 
 .term-bar {
@@ -803,6 +805,16 @@ main .btn:hover {
   padding: 10px 14px;
   background-color: #161618;
   border-bottom: 1px solid #2e2e32;
+  cursor: grab;
+  touch-action: none;
+}
+
+.term.is-dragging .term-bar {
+  cursor: grabbing;
+}
+
+.term.is-dragging {
+  user-select: none;
 }
 
 .dot {
@@ -825,6 +837,16 @@ main .btn:hover {
   margin-left: auto;
   font-size: 11px;
   color: #6a6a71;
+}
+
+.term-drag-hint {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .term-drag-hint {
+    display: inline;
+  }
 }
 
 .term-body {
