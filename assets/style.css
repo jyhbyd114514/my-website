@@ -322,7 +322,7 @@ main a:hover {
    -------------------------------------------------------------------------- */
 
 .crt-shards {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 1;
   overflow: hidden;
@@ -341,57 +341,118 @@ main a:hover {
 }
 
 .crt-shard-1 {
-  top: -24px;
+  top: var(--t1, 6%);
   right: -24px;
   width: 340px;
   height: 300px;
-  transform: rotate(-9deg);
+  transform: rotate(var(--r1, -9deg));
   clip-path: polygon(100% 0, 100% 58%, 74% 46%, 82% 30%, 56% 22%, 64% 0);
 }
 
 .crt-shard-2 {
-  top: 26%;
+  top: var(--t2, 24%);
   right: -16px;
   width: 180px;
-  height: 420px;
-  transform: rotate(4deg);
+  height: 360px;
+  transform: rotate(var(--r2, 4deg));
   clip-path: polygon(100% 0, 100% 100%, 46% 90%, 62% 68%, 38% 50%, 58% 28%, 30% 12%);
 }
 
 .crt-shard-3 {
-  bottom: -26px;
+  top: var(--t3, 42%);
   left: -26px;
   width: 320px;
   height: 300px;
-  transform: rotate(7deg);
+  transform: rotate(var(--r3, 7deg));
   clip-path: polygon(0 100%, 0 38%, 28% 48%, 18% 68%, 46% 76%, 34% 100%);
 }
 
 .crt-shard-4 {
-  top: -18px;
+  top: var(--t4, 56%);
   left: -18px;
   width: 240px;
   height: 200px;
-  transform: rotate(-5deg);
+  transform: rotate(var(--r4, -5deg));
   clip-path: polygon(0 0, 52% 0, 42% 22%, 0 34%);
 }
 
 .crt-shard-5 {
-  bottom: -22px;
+  top: var(--t5, 73%);
   right: -22px;
   width: 320px;
   height: 260px;
-  transform: rotate(11deg);
+  transform: rotate(var(--r5, 11deg));
   clip-path: polygon(100% 100%, 100% 52%, 72% 60%, 82% 82%, 50% 90%, 62% 100%);
 }
 
 .crt-shard-6 {
-  top: 48%;
+  top: var(--t6, 88%);
   left: -12px;
   width: 150px;
   height: 260px;
-  transform: rotate(-7deg);
+  transform: rotate(var(--r6, -7deg));
   clip-path: polygon(0 0, 44% 14%, 28% 38%, 8% 30%, 18% 54%, 0 64%);
+}
+
+/* 每页碎片分布不同 */
+.crt-shards--home {
+  --t1: 6%;
+  --r1: -9deg;
+  --t2: 24%;
+  --r2: 4deg;
+  --t3: 42%;
+  --r3: 7deg;
+  --t4: 56%;
+  --r4: -5deg;
+  --t5: 73%;
+  --r5: 11deg;
+  --t6: 88%;
+  --r6: -7deg;
+}
+
+.crt-shards--about {
+  --t1: 11%;
+  --r1: 6deg;
+  --t2: 29%;
+  --r2: -8deg;
+  --t3: 47%;
+  --r3: -4deg;
+  --t4: 63%;
+  --r4: 9deg;
+  --t5: 79%;
+  --r5: -12deg;
+  --t6: 94%;
+  --r6: 5deg;
+}
+
+.crt-shards--projects {
+  --t1: 8%;
+  --r1: 12deg;
+  --t2: 21%;
+  --r2: -6deg;
+  --t3: 37%;
+  --r3: 3deg;
+  --t4: 51%;
+  --r4: -10deg;
+  --t5: 68%;
+  --r5: 5deg;
+  --t6: 84%;
+  --r6: -9deg;
+}
+
+.crt-shards--contact {
+  --t1: 13%;
+  --r1: -5deg;
+  --t2: 27%;
+  --r2: 10deg;
+  --t3: 45%;
+  --r3: -7deg;
+  --t4: 59%;
+  --r4: 4deg;
+  --t5: 75%;
+  --r5: -6deg;
+  --t6: 91%;
+  --r6: 8deg;
 }
 
 @media (prefers-color-scheme: dark) {
