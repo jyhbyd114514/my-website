@@ -615,7 +615,7 @@ main a:hover {
 .hero-bg__layer {
   position: absolute;
   inset: -40px;
-  background-image: url("img/hero-bg.jpg");
+  background-image: url("img/hero-bg.jpg?v=2");
   background-size: cover;
   background-position: center;
 }
@@ -757,15 +757,15 @@ main a:hover {
 }
 
 .page-hero--about .page-hero-bg {
-  --hero-image: url("img/about-hero.jpg");
+  --hero-image: url("img/about-hero.jpg?v=2");
 }
 
 .page-hero--projects .page-hero-bg {
-  --hero-image: url("img/projects-hero.jpg");
+  --hero-image: url("img/projects-hero.jpg?v=2");
 }
 
 .page-hero--contact .page-hero-bg {
-  --hero-image: url("img/contact-hero.jpg");
+  --hero-image: url("img/contact-hero.jpg?v=2");
 }
 
 .page-hero-bg__edge {
