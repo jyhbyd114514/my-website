@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="Ajax Jang">
   <meta property="og:title" content="项目 · Ajax Jang">
   <meta property="og:description" content="Ajax Jang 的项目作品与说明">
-  <link rel="stylesheet" href="assets/style.css?v=20261128b">
+  <link rel="stylesheet" href="assets/style.css?v=20261128c">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -41,22 +41,24 @@
   <main id="main">
     <p class="eyebrow">项目</p>
     <h1>做过的东西</h1>
-    <p class="lead">每个项目写清楚三件事：解决什么问题、你做了什么、结果怎么样。待补充具体内容后替换。</p>
+    <p class="lead">这里记录我做过的项目，重点写清楚解决什么问题、我做了什么、效果怎么样。</p>
 
     <section class="section">
       <ul class="card-grid">
         <li class="p-card">
-          <div class="p-cover cover-1" aria-hidden="true">01</div>
+          <div class="p-cover has-img">
+            <img src="assets/img/env-monitor-1.jpg" alt="RA4M2 室内环境监测装置实物，展示开发板、OLED 屏幕与传感器">
+          </div>
           <div class="p-body">
             <div class="p-head">
-              <h3>【项目一】</h3>
-              <span class="status">进行中</span>
+              <h3>室内环境监测装置</h3>
+              <span class="status">已完成</span>
             </div>
-            <p>这个项目解决什么问题，你负责哪部分，用了什么技术，最后做成了什么样。</p>
+            <p>基于瑞萨 RA4M2，实时监测温度、湿度与光照，按三级阈值声光报警。</p>
             <ul class="tags">
-              <li>STM32</li>
+              <li>RA4M2</li>
               <li>C</li>
-              <li>FreeRTOS</li>
+              <li>I²C</li>
             </ul>
           </div>
         </li>
@@ -90,6 +92,52 @@
             </ul>
           </div>
         </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">重点项目</p>
+      <h2>室内环境监测与报警装置</h2>
+      <p class="lead">面向书库、档案室、药品柜等小型室内空间的低成本环境监测方案。装置实时监测温度、湿度与光照，超限时通过 OLED 与蜂鸣器分级报警。</p>
+
+      <figure class="feature-figure">
+        <img src="assets/img/env-monitor-1.jpg" alt="RA4M2 室内环境监测装置实物，开发板上连接 OLED 显示屏、温湿度与光照传感器">
+      </figure>
+
+      <div class="feature-grid">
+        <div>
+          <h3>项目亮点</h3>
+          <ul class="feature-list">
+            <li>三参数同步监测，每 2 秒采样一次</li>
+            <li>正常 / 预警 / 严重三级判定，加入迟滞抑制临界抖动</li>
+            <li>双软件 I²C 总线，DHT11 用 DWT 周期计数器解码</li>
+            <li>128×64 OLED 本地显示，预警慢滴、严重快滴</li>
+          </ul>
+        </div>
+        <ul class="fact-list">
+          <li><span class="label">主控</span><span>Renesas RA4M2</span></li>
+          <li><span class="label">传感</span><span>BH1750 / DHT11</span></li>
+          <li><span class="label">显示</span><span>SSD1306 OLED</span></li>
+          <li><span class="label">报警</span><span>有源蜂鸣器</span></li>
+          <li><span class="label">成本</span><span>约 60–80 元</span></li>
+          <li><span class="label">开发</span><span>e² studio / FSP 6.5</span></li>
+        </ul>
+      </div>
+
+      <ul class="gallery">
+        <li><img src="assets/img/env-monitor-2.jpg" alt="环境监测装置俯视图，可见开发板与各传感器连线"></li>
+        <li><img src="assets/img/env-monitor-3.jpg" alt="环境监测装置与作品说明书"></li>
+        <li><img src="assets/img/env-monitor-4.jpg" alt="RA4M2 开发板背面引脚特写"></li>
+      </ul>
+
+      <ul class="tags tags-lg">
+        <li>Renesas RA4M2</li>
+        <li>C</li>
+        <li>FSP</li>
+        <li>I²C</li>
+        <li>DHT11</li>
+        <li>BH1750</li>
+        <li>SSD1306</li>
       </ul>
     </section>
 
