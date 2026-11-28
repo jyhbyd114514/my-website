@@ -576,74 +576,43 @@ main a:hover {
   }
 }
 
-/* 故障标题：青 / 品红错位 + 偶发抖动 */
-.glitch {
+/* 赛博朋克 Logo 风标题：霓虹黄绿 + 磨损斜体 */
+.cyber-title {
   position: relative;
   display: inline-block;
+  font-family: Impact, "Arial Narrow", "Segoe UI Black",
+    "Bahnschrift SemiCondensed", sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(36px, 5.4vw, 58px);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #c8f000;
+  background-image:
+    repeating-linear-gradient(
+      115deg,
+      transparent 0 10px,
+      rgba(0, 0, 0, 0.26) 10px 11px,
+      transparent 11px 18px
+    ),
+    linear-gradient(180deg, #eaff6a, #bff000);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 14px rgba(200, 240, 0, 0.35))
+    drop-shadow(0 3px 0 rgba(0, 0, 0, 0.55));
+  transform: skewX(-6deg);
 }
 
-.glitch::before,
-.glitch::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.7;
-}
-
-.glitch::before {
-  color: #00e5ff;
-  transform: translate(-2px, 0);
-  clip-path: inset(0 0 58% 0);
-}
-
-.glitch::after {
-  color: #ff2e88;
-  transform: translate(2px, 0);
-  clip-path: inset(58% 0 0 0);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .glitch::before {
-    animation: glitch-a 7s infinite steps(1);
-  }
-  .glitch::after {
-    animation: glitch-b 7s infinite steps(1);
-  }
-}
-
-@keyframes glitch-a {
-  0%,
-  86%,
-  100% {
-    transform: translate(-2px, 0);
-  }
-  87% {
-    transform: translate(-4px, 1px);
-  }
-  89% {
-    transform: translate(-1px, -1px);
-  }
-  91% {
-    transform: translate(-3px, 0);
-  }
-}
-
-@keyframes glitch-b {
-  0%,
-  86%,
-  100% {
-    transform: translate(2px, 0);
-  }
-  88% {
-    transform: translate(4px, -1px);
-  }
-  90% {
-    transform: translate(1px, 1px);
-  }
-  92% {
-    transform: translate(3px, 0);
-  }
+.cyber-title::after {
+  content: "";
+  display: block;
+  width: 72%;
+  height: 3px;
+  margin-top: 10px;
+  background: linear-gradient(90deg, #c8f000, rgba(200, 240, 0, 0));
+  transform: skewX(6deg);
 }
 
 .hero h1 {
