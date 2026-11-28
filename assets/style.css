@@ -294,7 +294,8 @@ main a:hover {
   stroke: #f30650;
   stroke-width: 3;
   stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke-linejoin: miter;
+  stroke-miterlimit: 4;
   vector-effect: non-scaling-stroke;
   filter: drop-shadow(0 0 6px rgba(243, 6, 80, 0.75));
 }
