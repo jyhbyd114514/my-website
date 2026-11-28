@@ -649,6 +649,22 @@ main > section:not(.hero) + section:not(.hero) {
   margin: 28px 0 0;
 }
 
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  background: var(--brand-soft);
+  color: var(--brand-1);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  object-fit: cover;
+}
+
 /* 按钮 */
 .btn {
   display: inline-flex;
