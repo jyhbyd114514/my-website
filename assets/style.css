@@ -327,19 +327,42 @@ main a:hover {
   position: absolute;
   inset: 0;
   z-index: -3;
-  background-image: url("img/hero-bg.png");
-  background-size: cover;
-  background-position: center;
-  filter: blur(28px) saturate(150%);
-  opacity: 0.24;
+  overflow: hidden;
+  opacity: 0.4;
   pointer-events: none;
   -webkit-mask-image: radial-gradient(120% 100% at 55% 0%, #000 0%, rgba(0, 0, 0, 0.7) 55%, transparent 90%);
   mask-image: radial-gradient(120% 100% at 55% 0%, #000 0%, rgba(0, 0, 0, 0.7) 55%, transparent 90%);
 }
 
+.hero-bg__layer {
+  position: absolute;
+  inset: -40px;
+  background-image: url("img/hero-bg.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-bg__sharp {
+  filter: blur(0);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 75%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 75%);
+}
+
+.hero-bg__mid {
+  filter: blur(12px) saturate(130%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 18%, #000 58%, transparent 88%);
+  mask-image: linear-gradient(to bottom, transparent 18%, #000 58%, transparent 88%);
+}
+
+.hero-bg__soft {
+  filter: blur(30px) saturate(150%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 50%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 50%, #000 86%, transparent 100%);
+}
+
 @media (prefers-color-scheme: dark) {
   .hero-bg {
-    opacity: 0.42;
+    opacity: 0.5;
   }
 }
 
