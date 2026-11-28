@@ -267,6 +267,40 @@ main a:hover {
 }
 
 /* --------------------------------------------------------------------------
+   左侧红色闪电线
+   -------------------------------------------------------------------------- */
+
+.lightning-accent {
+  position: fixed;
+  left: max(8px, calc((100vw - var(--container)) / 2 + 8px));
+  top: 0;
+  width: 36px;
+  height: 100vh;
+  z-index: 4;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.lightning-accent path {
+  fill: none;
+  stroke: #f30650;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 6px rgba(243, 6, 80, 0.75));
+}
+
+@media (max-width: 767px) {
+  .lightning-accent {
+    left: 2px;
+    width: 16px;
+    opacity: 0.85;
+  }
+}
+
+/* --------------------------------------------------------------------------
    顶栏：贴顶、毛玻璃、细微分隔线
    -------------------------------------------------------------------------- */
 
