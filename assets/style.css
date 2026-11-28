@@ -323,6 +323,26 @@ main a:hover {
   pointer-events: none;
 }
 
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background-image: url("img/hero-bg.png");
+  background-size: cover;
+  background-position: center;
+  filter: blur(28px) saturate(150%);
+  opacity: 0.24;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(120% 100% at 55% 0%, #000 0%, rgba(0, 0, 0, 0.7) 55%, transparent 90%);
+  mask-image: radial-gradient(120% 100% at 55% 0%, #000 0%, rgba(0, 0, 0, 0.7) 55%, transparent 90%);
+}
+
+@media (prefers-color-scheme: dark) {
+  .hero-bg {
+    opacity: 0.42;
+  }
+}
+
 .hero h1 {
   margin-bottom: 16px;
 }
@@ -653,15 +673,10 @@ main > section:not(.hero) + section:not(.hero) {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  display: grid;
-  place-items: center;
+  display: block;
   margin-bottom: 20px;
   border: 1px solid var(--border);
   background: var(--brand-soft);
-  color: var(--brand-1);
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
   object-fit: cover;
 }
 
