@@ -173,16 +173,16 @@ html.pt-pending > body > :not(.page-transition) {
   background:
     repeating-linear-gradient(
       to bottom,
-      transparent 0 12px,
-      rgba(243, 6, 80, 0.8) 12px 15px,
-      transparent 15px 26px,
-      rgba(255, 255, 255, 0.28) 26px 28px,
-      transparent 28px 44px,
-      rgba(18, 54, 168, 0.6) 44px 48px,
-      transparent 48px 70px
+      transparent 0 30px,
+      rgba(243, 6, 80, 0.22) 30px 33px,
+      transparent 33px 68px,
+      rgba(255, 255, 255, 0.06) 68px 69px,
+      transparent 69px 116px,
+      rgba(18, 54, 168, 0.18) 116px 119px,
+      transparent 119px 160px
     );
   opacity: 0;
-  transform: translate3d(-14%, 0, 0);
+  transform: translate3d(-6%, 0, 0);
   will-change: transform, opacity;
 }
 
@@ -195,7 +195,7 @@ html.pt-pending > body > :not(.page-transition) {
   background:
     repeating-linear-gradient(
       to bottom,
-      rgba(255, 255, 255, 0.12) 0 1px,
+      rgba(255, 255, 255, 0.06) 0 1px,
       transparent 1px 3px
     );
   opacity: 0;
@@ -225,10 +225,10 @@ html.pt-pending > body > :not(.page-transition) {
     repeating-linear-gradient(
       to bottom,
       transparent 0 40px,
-      rgba(243, 6, 80, 0.85) 40px 44px,
+      rgba(243, 6, 80, 0.4) 40px 44px,
       transparent 44px 120px
     );
-  transform: translate3d(-6px, 0, 0);
+  transform: translate3d(-3px, 0, 0);
 }
 
 .page-transition__rgb--cyan {
@@ -236,10 +236,10 @@ html.pt-pending > body > :not(.page-transition) {
     repeating-linear-gradient(
       to bottom,
       transparent 0 70px,
-      rgba(0, 229, 255, 0.7) 70px 74px,
+      rgba(0, 229, 255, 0.3) 70px 74px,
       transparent 74px 150px
     );
-  transform: translate3d(6px, 0, 0);
+  transform: translate3d(3px, 0, 0);
 }
 
 /* 锯齿裂口：clip-path 只做静态点缀 */
@@ -253,9 +253,9 @@ html.pt-pending > body > :not(.page-transition) {
   background: linear-gradient(
     90deg,
     transparent,
-    #f30650 18%,
-    #fff 50%,
-    #00e5ff 82%,
+    rgba(243, 6, 80, 0.65) 22%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(0, 229, 255, 0.45) 78%,
     transparent
   );
   clip-path: polygon(
@@ -276,7 +276,7 @@ html.pt-pending > body > :not(.page-transition) {
     0 100%
   );
   opacity: 0;
-  transform: translate3d(-10%, 0, 0);
+  transform: translate3d(-4%, 0, 0);
   will-change: transform, opacity;
 }
 
@@ -333,47 +333,46 @@ html.pt-pending > body > :not(.page-transition) {
 }
 
 @keyframes pt-stripes-in {
-  0% { opacity: 0; transform: translate3d(-14%, 0, 0); }
-  40% { opacity: 0.95; transform: translate3d(0, 0, 0); }
-  60% { transform: translate3d(-3%, 0, 0); }
-  100% { opacity: 0.95; transform: translate3d(0, 0, 0); }
+  0% { opacity: 0; transform: translate3d(-6%, 0, 0); }
+  60% { opacity: 0.7; transform: translate3d(0, 0, 0); }
+  100% { opacity: 0.7; transform: translate3d(0, 0, 0); }
 }
 
 @keyframes pt-stripes-out {
-  0% { opacity: 0.95; transform: translate3d(0, 0, 0); }
-  100% { opacity: 0; transform: translate3d(16%, 0, 0); }
+  0% { opacity: 0.7; transform: translate3d(0, 0, 0); }
+  100% { opacity: 0; transform: translate3d(6%, 0, 0); }
 }
 
 @keyframes pt-rgb-in {
   0% { opacity: 0; }
-  35% { opacity: 0.8; }
-  100% { opacity: 0.55; }
+  40% { opacity: 0.35; }
+  100% { opacity: 0.35; }
 }
 
 @keyframes pt-rgb-out {
-  0% { opacity: 0.55; }
+  0% { opacity: 0.35; }
   100% { opacity: 0; }
 }
 
 @keyframes pt-scan-in {
   from { opacity: 0; }
-  to { opacity: 0.45; }
+  to { opacity: 0.2; }
 }
 
 @keyframes pt-scan-out {
-  from { opacity: 0.45; }
+  from { opacity: 0.2; }
   to { opacity: 0; }
 }
 
 @keyframes pt-tear-in {
-  0% { opacity: 0; transform: translate3d(-10%, 0, 0); }
-  45% { opacity: 1; transform: translate3d(2%, 0, 0); }
-  100% { opacity: 0.9; transform: translate3d(0, 0, 0); }
+  0% { opacity: 0; transform: translate3d(-4%, 0, 0); }
+  50% { opacity: 0.65; transform: translate3d(0, 0, 0); }
+  100% { opacity: 0.65; transform: translate3d(0, 0, 0); }
 }
 
 @keyframes pt-tear-out {
-  0% { opacity: 0.9; transform: translate3d(0, 0, 0); }
-  100% { opacity: 0; transform: translate3d(12%, 0, 0); }
+  0% { opacity: 0.65; transform: translate3d(0, 0, 0); }
+  100% { opacity: 0; transform: translate3d(4%, 0, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
