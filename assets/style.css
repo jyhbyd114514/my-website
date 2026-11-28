@@ -135,6 +135,52 @@ main {
 }
 
 /* --------------------------------------------------------------------------
+   页面切入：跨文档 View Transition + 回退动画
+   -------------------------------------------------------------------------- */
+
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+::view-transition-old(root) {
+  animation: page-out 0.2s ease both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@supports not (view-transition-name: none) {
+  main {
+    animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
    容器与排版
    -------------------------------------------------------------------------- */
 
@@ -430,6 +476,7 @@ main a:hover {
   );
   opacity: 0.85;
   pointer-events: none;
+  z-index: 2;
 }
 
 .page-hero::after {
@@ -445,6 +492,7 @@ main a:hover {
     var(--accent-ink) 8px 16px
   );
   pointer-events: none;
+  z-index: 2;
 }
 
 .page-hero h1 {
@@ -453,6 +501,79 @@ main a:hover {
 
 .page-hero .lead {
   margin-bottom: 0;
+}
+
+/* 关于页：城市夜景大图 + 柔和渐进模糊 */
+.page-hero--about {
+  isolation: isolate;
+  min-height: 480px;
+  padding: 140px 0 100px;
+  background-image: none;
+  color: #f5f2e6;
+}
+
+.page-hero--about > :not(.page-hero-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+.page-hero--about h1 {
+  color: #f7f4e8;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+}
+
+.page-hero--about .lead {
+  max-width: 38rem;
+  color: rgba(245, 242, 230, 0.82);
+}
+
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.page-hero-bg__layer {
+  position: absolute;
+  inset: -40px;
+  background-image: url("img/about-hero.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.page-hero-bg__sharp {
+  filter: blur(0);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 46%, transparent 74%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 46%, transparent 74%);
+}
+
+.page-hero-bg__mid {
+  filter: blur(10px) saturate(120%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 24%, #000 58%, transparent 88%);
+  mask-image: linear-gradient(to bottom, transparent 24%, #000 58%, transparent 88%);
+}
+
+.page-hero-bg__soft {
+  filter: blur(24px) saturate(130%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 52%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 52%, #000 88%, transparent 100%);
+}
+
+.page-hero-bg__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, transparent 38%, color-mix(in srgb, var(--bg) 55%, transparent) 72%, var(--bg) 100%),
+    linear-gradient(to right, rgba(6, 6, 8, 0.86) 0%, rgba(6, 6, 8, 0.4) 48%, transparent 78%);
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .page-hero--about {
+    min-height: 420px;
+    padding: 96px 0 76px;
+  }
 }
 
 /* 故障标题：青 / 品红错位 + 偶发抖动 */
