@@ -1,30 +1,35 @@
 /* ==========================================================================
    my-website · 样式表
-   设计变量参考 DeepSeek Harness 官方文档站（VitePress 主题）：
-   主体色 indigo #3451b2，背景 #ffffff / #f6f6f7，描边 #e2e2e3，
-   正文层级 #3c3c43 → #67676c → #929295，字体 Inter + 系统字体。
+   视觉方向：赛博朋克 2077 式黄黑海报风。
+   主强调色赛博黄 #fcee0a，浅色暖纸底、深色近黑底，
+   字体 Inter + 系统字体，暗色跟随系统。
    单文件、无外部依赖、无构建步骤；跟随系统深色模式。
    ========================================================================== */
 
 :root {
-  /* 颜色：品牌 */
-  --brand-1: #3451b2;
-  --brand-2: #3a5ccc;
-  --brand-3: #5672cd;
-  --brand-soft: rgba(100, 108, 255, 0.14);
+  /* 颜色：品牌（黄黑） */
+  --brand-1: #121212;
+  --brand-2: #000000;
+  --brand-3: #2a2a2a;
+  --brand-soft: rgba(252, 238, 10, 0.32);
+
+  /* 颜色：赛博黄强调 */
+  --accent: #fcee0a;
+  --accent-2: #fff45c;
+  --accent-ink: #0b0b0b;
 
   /* 颜色：背景与描边 */
-  --bg: #ffffff;
-  --bg-alt: #f6f6f7;
-  --bg-soft: #f6f6f7;
-  --border: #e2e2e3;
-  --border-strong: #c2c2c4;
-  --divider: #e2e2e3;
+  --bg: #f6f2e4;
+  --bg-alt: #efe9d6;
+  --bg-soft: #f0ecdc;
+  --border: #d9d2bc;
+  --border-strong: #121212;
+  --divider: #e0d9c3;
 
   /* 颜色：文字层级 */
-  --text-1: #3c3c43;
-  --text-2: #67676c;
-  --text-3: #929295;
+  --text-1: #101010;
+  --text-2: #3c3a33;
+  --text-3: #79756a;
 
   /* 字体 */
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
@@ -36,35 +41,39 @@
   --nav-height: 64px;
   --container: 1024px;
   --measure: 46rem; /* 正文最佳阅读宽度 */
-  --radius: 8px;
-  --radius-lg: 12px;
+  --radius: 0px;
+  --radius-lg: 0px;
 
-  /* 阴影 */
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --shadow-2: 0 4px 16px rgba(0, 0, 0, 0.06);
+  /* 阴影：硬边投影 */
+  --shadow-1: 2px 2px 0 rgba(16, 16, 16, 0.85);
+  --shadow-2: 4px 4px 0 rgba(16, 16, 16, 0.9);
 }
 
 /* 深色模式：跟随系统，取 DSH 的 .dark 变量 */
 @media (prefers-color-scheme: dark) {
   :root {
-    --brand-1: #a8b1ff;
-    --brand-2: #5c73e7;
-    --brand-3: #3e63dd;
-    --brand-soft: rgba(100, 108, 255, 0.16);
+    --brand-1: #fcee0a;
+    --brand-2: #fff45c;
+    --brand-3: #d9cf00;
+    --brand-soft: rgba(252, 238, 10, 0.18);
 
-    --bg: #1b1b1f;
-    --bg-alt: #161618;
-    --bg-soft: #202127;
-    --border: #2e2e32;
-    --border-strong: #3c3f44;
-    --divider: #2e2e32;
+    --accent: #fcee0a;
+    --accent-2: #fff45c;
+    --accent-ink: #0b0b0b;
 
-    --text-1: #dfdfd6;
-    --text-2: #98989f;
-    --text-3: #6a6a71;
+    --bg: #0a0a0b;
+    --bg-alt: #101011;
+    --bg-soft: #17171a;
+    --border: #2a2a2c;
+    --border-strong: #3a3a3c;
+    --divider: #2a2a2c;
 
-    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-2: 0 4px 16px rgba(0, 0, 0, 0.5);
+    --text-1: #f2efe2;
+    --text-2: #bcb8a6;
+    --text-3: #827e70;
+
+    --shadow-1: 2px 2px 0 rgba(252, 238, 10, 0.22);
+    --shadow-2: 4px 4px 0 rgba(252, 238, 10, 0.22);
   }
   html {
     color-scheme: dark;
@@ -183,7 +192,7 @@ main a {
 }
 
 main a:hover {
-  border-bottom-color: currentColor;
+  border-bottom-color: var(--accent);
 }
 
 :focus-visible {
@@ -223,7 +232,7 @@ main a:hover {
   background: color-mix(in srgb, var(--bg) 86%, transparent);
   backdrop-filter: saturate(180%) blur(12px);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 2px solid var(--accent);
 }
 
 .site-header nav {
@@ -372,6 +381,15 @@ main a:hover {
   mask-image: linear-gradient(to bottom, transparent 65%, #000 92%, transparent 100%);
 }
 
+.hero-bg__tint {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  mix-blend-mode: color;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
 @media (prefers-color-scheme: dark) {
   .hero-bg {
     opacity: 0.58;
@@ -393,7 +411,10 @@ main a:hover {
    -------------------------------------------------------------------------- */
 
 /* 内页顶部：由第一个子元素负责留白，标题只负责自身间距 */
-main > .eyebrow:first-child,
+main > .eyebrow:first-child {
+  margin-top: 64px;
+}
+
 main > h1:first-child {
   padding-top: 64px;
 }
@@ -516,7 +537,7 @@ main > section:not(.hero) + section:not(.hero) {
   color: var(--text-2);
   background: var(--bg-soft);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 0;
 }
 
 /* --------------------------------------------------------------------------
@@ -658,12 +679,15 @@ main > section:not(.hero) + section:not(.hero) {
 
 /* 小标签：等宽、大写、字距放开 */
 .eyebrow {
+  display: inline-block;
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-3);
+  color: var(--accent-ink);
+  background: var(--accent);
+  padding: 5px 8px;
   margin: 0 0 14px;
 }
 
@@ -729,7 +753,7 @@ main > section:not(.hero) + section:not(.hero) {
   border-radius: 50%;
   display: block;
   margin-bottom: 20px;
-  border: 1px solid var(--border);
+  border: 2px solid var(--accent);
   background: var(--brand-soft);
   object-fit: cover;
 }
@@ -740,13 +764,14 @@ main > section:not(.hero) + section:not(.hero) {
   align-items: center;
   gap: 8px;
   padding: 10px 18px;
-  border: 1px solid transparent;
+  border: 1px solid var(--accent-ink);
   border-radius: var(--radius);
-  background-color: var(--brand-1);
-  color: #fff;
+  background-color: var(--accent);
+  color: var(--accent-ink);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.4;
+  letter-spacing: 0.02em;
   text-decoration: none;
   transition: background-color 0.2s ease, border-color 0.2s ease,
     transform 0.15s ease;
@@ -758,32 +783,34 @@ main .btn:hover {
 }
 
 .btn:hover {
-  background-color: var(--brand-2);
+  background-color: var(--accent-2);
   transform: translateY(-1px);
 }
 
 .btn-ghost {
   background-color: transparent;
   color: var(--text-1);
-  border-color: var(--border-strong);
+  border-color: var(--text-1);
 }
 
 .btn-ghost:hover {
-  background-color: var(--bg-soft);
-  border-color: var(--text-3);
+  background-color: var(--accent);
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
 }
 
 @media (prefers-color-scheme: dark) {
   .btn {
-    background-color: var(--brand-3);
-    color: #fff;
+    background-color: var(--accent);
+    color: var(--accent-ink);
   }
   .btn:hover {
-    background-color: var(--brand-2);
+    background-color: var(--accent-2);
   }
   .btn-ghost {
     background-color: transparent;
     color: var(--text-1);
+    border-color: var(--text-1);
   }
 }
 
@@ -897,7 +924,7 @@ main .btn:hover {
 }
 
 .prompt {
-  color: #3dd68c;
+  color: #fcee0a;
   margin-right: 6px;
 }
 
@@ -1045,7 +1072,7 @@ main .btn:hover {
 
 .p-card {
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   background-color: var(--bg);
   display: flex;
@@ -1068,19 +1095,21 @@ main .btn:hover {
   font-family: var(--font-mono);
   font-size: 13px;
   letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--accent-ink);
 }
 
 .cover-1 {
-  background: linear-gradient(135deg, #3451b2, #5c73e7);
+  background: var(--accent);
 }
 
 .cover-2 {
-  background: linear-gradient(135deg, #18794e, #30a46c);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 .cover-3 {
-  background: linear-gradient(135deg, #6f42c1, #8e5cd9);
+  background: #111111;
+  color: var(--accent);
 }
 
 .p-cover.has-img {
@@ -1135,7 +1164,7 @@ main .btn:hover {
   font-size: 11px;
   line-height: 1;
   padding: 4px 8px;
-  border-radius: 999px;
+  border-radius: 0;
   color: var(--brand-1);
   background-color: var(--brand-soft);
   white-space: nowrap;
