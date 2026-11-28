@@ -396,6 +396,135 @@ main a:hover {
   }
 }
 
+/* --------------------------------------------------------------------------
+   内页头部：赛博故障风
+   -------------------------------------------------------------------------- */
+
+.page-hero {
+  position: relative;
+  padding: 72px 0 48px;
+  overflow: hidden;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--text-1) 7%, transparent) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  right: 0;
+  width: 140px;
+  height: 8px;
+  background: linear-gradient(
+    90deg,
+    #00e5ff 0 22px,
+    transparent 22px 30px,
+    #ff2e88 30px 60px,
+    transparent 60px 68px,
+    var(--accent) 68px 98px,
+    transparent 98px 106px,
+    var(--accent-ink) 106px 140px
+  );
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.page-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--accent) 0 8px,
+    var(--accent-ink) 8px 16px
+  );
+  pointer-events: none;
+}
+
+.page-hero h1 {
+  margin-bottom: 12px;
+}
+
+.page-hero .lead {
+  margin-bottom: 0;
+}
+
+/* 故障标题：青 / 品红错位 + 偶发抖动 */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.glitch::before {
+  color: #00e5ff;
+  transform: translate(-2px, 0);
+  clip-path: inset(0 0 58% 0);
+}
+
+.glitch::after {
+  color: #ff2e88;
+  transform: translate(2px, 0);
+  clip-path: inset(58% 0 0 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glitch::before {
+    animation: glitch-a 7s infinite steps(1);
+  }
+  .glitch::after {
+    animation: glitch-b 7s infinite steps(1);
+  }
+}
+
+@keyframes glitch-a {
+  0%,
+  86%,
+  100% {
+    transform: translate(-2px, 0);
+  }
+  87% {
+    transform: translate(-4px, 1px);
+  }
+  89% {
+    transform: translate(-1px, -1px);
+  }
+  91% {
+    transform: translate(-3px, 0);
+  }
+}
+
+@keyframes glitch-b {
+  0%,
+  86%,
+  100% {
+    transform: translate(2px, 0);
+  }
+  88% {
+    transform: translate(4px, -1px);
+  }
+  90% {
+    transform: translate(1px, 1px);
+  }
+  92% {
+    transform: translate(3px, 0);
+  }
+}
+
 .hero h1 {
   margin-bottom: 16px;
 }
@@ -1084,7 +1213,7 @@ main .btn:hover {
 .p-card:hover {
   transform: translateY(-3px);
   border-color: var(--border-strong);
-  box-shadow: var(--shadow-2);
+  box-shadow: var(--shadow-2), -2px 0 0 rgba(0, 229, 255, 0.45), 2px 0 0 rgba(255, 46, 136, 0.45);
 }
 
 /* 封面：用品牌色渐变占位，之后可换成真实截图 */
