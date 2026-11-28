@@ -8,11 +8,12 @@
   <meta name="theme-color" content="#f6f2e4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/img/projects-hero.jpg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ajax Jang">
   <meta property="og:title" content="项目 · Ajax Jang">
   <meta property="og:description" content="Ajax Jang 的项目作品与说明">
-  <link rel="stylesheet" href="assets/style.css?v=20261128n">
+  <link rel="stylesheet" href="assets/style.css?v=20261128o">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -39,7 +40,13 @@
   </header>
 
   <main id="main">
-    <header class="page-hero">
+    <header class="page-hero page-hero--image page-hero--projects">
+      <div class="page-hero-bg" aria-hidden="true">
+        <span class="page-hero-bg__layer page-hero-bg__sharp"></span>
+        <span class="page-hero-bg__layer page-hero-bg__mid"></span>
+        <span class="page-hero-bg__layer page-hero-bg__soft"></span>
+        <span class="page-hero-bg__shade"></span>
+      </div>
       <p class="eyebrow">项目</p>
       <h1 class="cyber-title">WHAT I'VE BUILT</h1>
       <p class="lead">这里记录我做过的项目，重点写清楚解决什么问题、我做了什么、效果怎么样。</p>

@@ -8,11 +8,12 @@
   <meta name="theme-color" content="#f6f2e4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/img/contact-hero.jpg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ajax Jang">
   <meta property="og:title" content="联系 · Ajax Jang">
   <meta property="og:description" content="与 Ajax Jang 联系的方式：邮箱与 GitHub">
-  <link rel="stylesheet" href="assets/style.css?v=20261128n">
+  <link rel="stylesheet" href="assets/style.css?v=20261128o">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -39,7 +40,13 @@
   </header>
 
   <main id="main">
-    <header class="page-hero">
+    <header class="page-hero page-hero--image page-hero--contact">
+      <div class="page-hero-bg" aria-hidden="true">
+        <span class="page-hero-bg__layer page-hero-bg__sharp"></span>
+        <span class="page-hero-bg__layer page-hero-bg__mid"></span>
+        <span class="page-hero-bg__layer page-hero-bg__soft"></span>
+        <span class="page-hero-bg__shade"></span>
+      </div>
       <p class="eyebrow">联系</p>
       <h1 class="cyber-title">LET'S TALK</h1>
       <p class="lead">邮件最快，通常一两天内回复。GitHub 上能看到我最近在写什么。</p>

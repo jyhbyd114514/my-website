@@ -503,8 +503,8 @@ main a:hover {
   margin-bottom: 0;
 }
 
-/* 关于页：城市夜景大图 + 柔和渐进模糊 */
-.page-hero--about {
+/* 内页大图头部：柔和渐进模糊 */
+.page-hero--image {
   isolation: isolate;
   min-height: 480px;
   padding: 140px 0 100px;
@@ -512,17 +512,17 @@ main a:hover {
   color: #f5f2e6;
 }
 
-.page-hero--about > :not(.page-hero-bg) {
+.page-hero--image > :not(.page-hero-bg) {
   position: relative;
   z-index: 1;
 }
 
-.page-hero--about h1 {
+.page-hero--image h1 {
   color: #f7f4e8;
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
 }
 
-.page-hero--about .lead {
+.page-hero--image .lead {
   max-width: 38rem;
   color: rgba(245, 242, 230, 0.82);
 }
@@ -537,9 +537,20 @@ main a:hover {
 .page-hero-bg__layer {
   position: absolute;
   inset: -40px;
-  background-image: url("img/about-hero.jpg");
   background-size: cover;
   background-position: center;
+}
+
+.page-hero--about .page-hero-bg__layer {
+  background-image: url("img/about-hero.jpg");
+}
+
+.page-hero--projects .page-hero-bg__layer {
+  background-image: url("img/projects-hero.jpg");
+}
+
+.page-hero--contact .page-hero-bg__layer {
+  background-image: url("img/contact-hero.jpg");
 }
 
 .page-hero-bg__sharp {
@@ -570,7 +581,7 @@ main a:hover {
 }
 
 @media (max-width: 640px) {
-  .page-hero--about {
+  .page-hero--image {
     min-height: 420px;
     padding: 96px 0 76px;
   }
