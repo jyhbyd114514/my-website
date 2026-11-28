@@ -17,6 +17,7 @@
   --accent: #fcee0a;
   --accent-2: #fff45c;
   --accent-ink: #0b0b0b;
+  --lightning-blue: #1236a8;
 
   /* 颜色：背景与描边 */
   --bg: #f6f2e4;
@@ -60,6 +61,7 @@
     --accent: #fcee0a;
     --accent-2: #fff45c;
     --accent-ink: #0b0b0b;
+    --lightning-blue: #3b6bff;
 
     --bg: #0a0a0b;
     --bg-alt: #101011;
@@ -298,6 +300,11 @@ main a:hover {
   stroke-miterlimit: 4;
   vector-effect: non-scaling-stroke;
   filter: drop-shadow(0 0 6px rgba(243, 6, 80, 0.75));
+}
+
+.lightning-accent path.lightning-blue {
+  stroke: var(--lightning-blue);
+  filter: drop-shadow(0 0 5px rgba(40, 90, 220, 0.65));
 }
 
 @media (max-width: 767px) {
