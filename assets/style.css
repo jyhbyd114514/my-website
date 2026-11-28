@@ -1822,3 +1822,148 @@ main .btn:hover {
     left: -25px;
   }
 }
+
+
+/* == CP-GLITCH-2026 == */
+/* --------------------------------------------------------------------------
+   赛博朋克故障转场（由 assets/transition.js 注入 .cp-glitch）
+   进入页面时铺一层穿透点击的覆盖层：横向撕裂条纹 + RGB 色散 + 扫描线，
+   约 0.55s 收敛后自动移除。不拦截链接点击，后退/前进天然正常。
+   -------------------------------------------------------------------------- */
+
+:root {
+  --cp-red: #ff2e4d;
+  --cp-cyan: #00e5ff;
+}
+
+.cp-glitch {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+  will-change: opacity;
+  animation: cp-glitch-fade 0.6s steps(1, end) both;
+}
+
+/* 整层先铺底色，避免跳转白闪 */
+.cp-glitch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: 0.92;
+  animation: cp-glitch-veil 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 扫描线：比条纹更细，拉出 CRT 质感 */
+.cp-glitch::after {
+  content: "";
+  position: absolute;
+  inset: -20% 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.16) 0 1px,
+    transparent 1px 3px
+  );
+  mix-blend-mode: multiply;
+  opacity: 0;
+  animation: cp-glitch-scan 0.55s linear both;
+}
+
+.cp-glitch__band {
+  position: absolute;
+  left: -8%;
+  width: 116%;
+  background: var(--accent);
+  opacity: 0;
+  filter: blur(0.4px) saturate(1.15);
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+}
+
+.cp-glitch__band--1 { top: 7%;  height: 3%; animation: cp-glitch-sweep-a 0.40s cubic-bezier(0.2, 0.9, 0.2, 1) 0.02s both; }
+.cp-glitch__band--2 { top: 24%; height: 5%; animation: cp-glitch-sweep-b 0.32s cubic-bezier(0.3, 0.9, 0.1, 1) 0.05s both; background: var(--cp-cyan); }
+.cp-glitch__band--3 { top: 45%; height: 2%; animation: cp-glitch-sweep-c 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.03s both; }
+.cp-glitch__band--4 { top: 62%; height: 4%; animation: cp-glitch-sweep-b 0.28s cubic-bezier(0.4, 0.9, 0.1, 1) 0.09s both; background: var(--cp-red); }
+.cp-glitch__band--5 { top: 79%; height: 3%; animation: cp-glitch-sweep-a 0.36s cubic-bezier(0.2, 0.9, 0.2, 1) 0.06s both; }
+
+/* 撕裂：把整层瞬间横向错位，制造信号断裂 */
+@keyframes cp-glitch-veil {
+  0%   { clip-path: inset(0 0 100% 0); opacity: 0.95; }
+  18%  { clip-path: inset(0 0 42% 0);  opacity: 0.9; }
+  34%  { clip-path: inset(28% 0 28% 0); opacity: 0.75; }
+  58%  { clip-path: inset(62% 0 8% 0);  opacity: 0.45; }
+  100% { clip-path: inset(100% 0 0 0);  opacity: 0; }
+}
+
+@keyframes cp-glitch-fade {
+  0%, 88% { opacity: 1; }
+  100%    { opacity: 0; }
+}
+
+@keyframes cp-glitch-scan {
+  0%   { opacity: 0.9; transform: translate3d(0, -6%, 0); }
+  60%  { opacity: 0.5; }
+  100% { opacity: 0;   transform: translate3d(0, 6%, 0); }
+}
+
+@keyframes cp-glitch-sweep-a {
+  0%   { opacity: 0;   transform: translate3d(-18%, 0, 0) scaleY(0.6); }
+  15%  { opacity: 0.52; }
+  55%  { opacity: 0.34; transform: translate3d(6%, 0, 0) scaleY(1.15); }
+  100% { opacity: 0;   transform: translate3d(22%, 0, 0) scaleY(0.2); }
+}
+
+@keyframes cp-glitch-sweep-b {
+  0%   { opacity: 0;   transform: translate3d(16%, 0, 0) scaleY(0.9); }
+  20%  { opacity: 0.42; }
+  60%  { opacity: 0.28; transform: translate3d(-8%, 0, 0) scaleY(0.5); }
+  100% { opacity: 0;   transform: translate3d(-20%, 0, 0) scaleY(0.05); }
+}
+
+@keyframes cp-glitch-sweep-c {
+  0%   { opacity: 0;   transform: translate3d(0, 0, 0) scaleX(0.2); }
+  22%  { opacity: 0.55; transform: translate3d(0, 0, 0) scaleX(1); }
+  70%  { opacity: 0.22; transform: translate3d(-10%, 0, 0) scaleX(0.6); }
+  100% { opacity: 0;   transform: translate3d(18%, 0, 0) scaleX(0.1); }
+}
+
+/* 需要「减少动态效果」时整层不出现（JS 也会直接跳过） */
+@media (prefers-reduced-motion: reduce) {
+  .cp-glitch {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   一点静态赛博朋克元素：导航与标题的轻微色散
+   -------------------------------------------------------------------------- */
+
+.nav-links a {
+  transition: color 0.2s ease, background-color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.nav-links a:hover {
+  text-shadow: -1px 0 var(--cp-red), 1px 0 var(--cp-cyan);
+}
+
+.site-title:hover .logo-mark {
+  animation: cp-logo-jitter 0.28s steps(2, end) 2;
+}
+
+@keyframes cp-logo-jitter {
+  0%   { transform: translate3d(0, 0, 0); }
+  50%  { transform: translate3d(-2px, 1px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-links a:hover {
+    text-shadow: none;
+  }
+  .site-title:hover .logo-mark {
+    animation: none;
+  }
+}
