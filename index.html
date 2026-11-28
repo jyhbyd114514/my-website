@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="Ajax Jang">
   <meta property="og:title" content="首页 · Ajax Jang">
   <meta property="og:description" content="Ajax Jang 的个人作品集：通信工程专业，昆明理工大学在读。">
-  <link rel="stylesheet" href="assets/style.css?v=20261128i">
+  <link rel="stylesheet" href="assets/style.css?v=20261128j">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -64,7 +64,7 @@
               <span class="dot dot-r"></span>
               <span class="dot dot-y"></span>
               <span class="dot dot-g"></span>
-              <span class="term-title">codex — zsh<span class="term-drag-hint"> · 可拖动</span></span>
+              <span class="term-title">codex — zsh<span class="term-drag-hint"> · 可拖动 · 可缩放</span></span>
             </div>
             <div class="term-body">
               <p><span class="prompt">$</span> whoami</p>
@@ -74,6 +74,7 @@
               <p><span class="prompt">$</span> git log --oneline -1</p>
               <p class="term-out">正在把想法变成能跑的东西<span class="caret"></span></p>
             </div>
+            <span class="term-resize" aria-hidden="true"></span>
           </div>
         </div>
       </div>
@@ -190,20 +191,27 @@
   <script>
     (function () {
       var hero = document.querySelector('.hero');
-      var term = document.querySelector('.hero-visual .term');
-      if (!hero || !term) return;
+      var visual = document.querySelector('.hero-visual');
+      var term = visual ? visual.querySelector('.term') : null;
+      if (!hero || !visual || !term) return;
 
       var bar = term.querySelector('.term-bar');
+      var handle = term.querySelector('.term-resize');
       var key = 'heroTermPos';
       var desktop = window.matchMedia('(min-width: 900px)');
       var tx = 0;
       var ty = 0;
+      var tw = 0;
+      var th = 0;
       var base = null;
       var dragging = false;
+      var resizing = false;
       var startX = 0;
       var startY = 0;
       var startTx = 0;
       var startTy = 0;
+      var startW = 0;
+      var startH = 0;
 
       function clamp(v, lo, hi) {
         return Math.max(lo, Math.min(v, hi));
@@ -236,19 +244,41 @@
         term.style.transform = 'translate(' + tx + 'px, ' + ty + 'px)';
       }
 
+      function setSize(w, h) {
+        tw = Math.round(w);
+        th = Math.round(h);
+        visual.style.width = tw + 'px';
+        visual.style.height = th + 'px';
+      }
+
+      function initSize() {
+        if (tw && th) {
+          setSize(tw, th);
+        } else {
+          var r = visual.getBoundingClientRect();
+          tw = r.width;
+          th = r.height;
+        }
+      }
+
       function load() {
         try {
           var saved = JSON.parse(localStorage.getItem(key) || 'null');
-          if (saved && typeof saved.x === 'number' && typeof saved.y === 'number') {
+          if (!saved) return;
+          if (typeof saved.x === 'number' && typeof saved.y === 'number') {
             tx = saved.x;
             ty = saved.y;
+          }
+          if (typeof saved.w === 'number' && typeof saved.h === 'number') {
+            tw = saved.w;
+            th = saved.h;
           }
         } catch (err) {}
       }
 
       function save() {
         try {
-          localStorage.setItem(key, JSON.stringify({ x: tx, y: ty }));
+          localStorage.setItem(key, JSON.stringify({ x: tx, y: ty, w: tw, h: th }));
         } catch (err) {}
       }
 
@@ -274,7 +304,7 @@
         apply();
       });
 
-      function stop(e) {
+      function stopDrag(e) {
         if (!dragging) return;
         dragging = false;
         term.classList.remove('is-dragging');
@@ -285,30 +315,89 @@
         save();
       }
 
-      bar.addEventListener('pointerup', stop);
-      bar.addEventListener('pointercancel', stop);
+      bar.addEventListener('pointerup', stopDrag);
+      bar.addEventListener('pointercancel', stopDrag);
+
+      if (handle) {
+        handle.addEventListener('pointerdown', function (e) {
+          if (!desktop.matches) return;
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          resizing = true;
+          startX = e.clientX;
+          startY = e.clientY;
+          startW = visual.getBoundingClientRect().width;
+          startH = visual.getBoundingClientRect().height;
+          term.classList.add('is-resizing');
+          try {
+            handle.setPointerCapture(e.pointerId);
+          } catch (err) {}
+          e.preventDefault();
+          e.stopPropagation();
+        });
+
+        handle.addEventListener('pointermove', function (e) {
+          if (!resizing) return;
+          var hr = hero.getBoundingClientRect();
+          var vr = visual.getBoundingClientRect();
+          var maxW = Math.min(520, Math.max(240, vr.right - hr.left));
+          var maxH = Math.min(560, Math.max(300, hr.bottom - vr.top));
+          var w = clamp(startW + (e.clientX - startX), 240, maxW);
+          var h = clamp(startH + (e.clientY - startY), 300, maxH);
+          setSize(w, h);
+        });
+
+        function stopResize(e) {
+          if (!resizing) return;
+          resizing = false;
+          term.classList.remove('is-resizing');
+          try {
+            handle.releasePointerCapture(e.pointerId);
+          } catch (err) {}
+          measure();
+          apply();
+          save();
+        }
+
+        handle.addEventListener('pointerup', stopResize);
+        handle.addEventListener('pointercancel', stopResize);
+      }
 
       bar.addEventListener('dblclick', function () {
+        if (!desktop.matches) return;
         tx = 0;
         ty = 0;
+        visual.style.width = '';
+        visual.style.height = '';
         term.style.transform = '';
+        var r = visual.getBoundingClientRect();
+        tw = r.width;
+        th = r.height;
         try {
           localStorage.removeItem(key);
         } catch (err) {}
+        measure();
       });
 
-      window.addEventListener('resize', function () {
-        measure();
+      function onViewportChange() {
         if (desktop.matches) {
+          initSize();
+          measure();
           apply();
         } else {
           term.style.transform = '';
+          visual.style.width = '';
+          visual.style.height = '';
         }
-      });
+      }
+
+      window.addEventListener('resize', onViewportChange);
 
       load();
-      measure();
-      if (desktop.matches) apply();
+      if (desktop.matches) {
+        initSize();
+        measure();
+        apply();
+      }
     })();
   </script>
 </body>
