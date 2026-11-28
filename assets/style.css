@@ -694,7 +694,20 @@ main > section:not(.hero) + section:not(.hero) {
   }
 
   .hero-visual {
-    margin-top: 120px;
+    width: 300px;
+    max-width: 100%;
+    justify-self: end;
+    margin-top: 32px;
+  }
+
+  .hero-visual .term {
+    display: flex;
+    flex-direction: column;
+    min-height: 420px;
+  }
+
+  .hero-visual .term-body {
+    flex: 1;
   }
 }
 
