@@ -13,9 +13,9 @@
   <meta property="og:site_name" content="Ajax Jang">
   <meta property="og:title" content="项目 · Ajax Jang">
   <meta property="og:description" content="Ajax Jang 的项目作品与说明">
-  <link rel="stylesheet" href="assets/style.css?v=20261128aa">
+  <link rel="stylesheet" href="assets/style.css?v=20261128ab">
 </head>
-<body>
+<body id="top">
   <div class="lightning-accent" aria-hidden="true">
     <svg viewBox="0 0 40 900" preserveAspectRatio="none" focusable="false">
       <path class="lightning-blue" d="M16 0 L15 285 L5 335 L14 385 L12 645 L22 695 L9 735 L13 900"></path>
@@ -68,6 +68,10 @@
     </header>
 
     <section class="section">
+      <header class="section-head">
+        <p class="eyebrow"><span class="section-num">01</span> 项目一览</p>
+        <h2>全部作品</h2>
+      </header>
       <ul class="card-grid">
         <li class="p-card">
           <div class="p-cover has-img">
@@ -120,32 +124,35 @@
     </section>
 
     <section class="section">
-      <p class="eyebrow">重点项目</p>
-      <h2>室内环境监测与报警装置</h2>
+      <header class="section-head">
+        <p class="eyebrow"><span class="section-num">02</span> 重点项目</p>
+        <h2>室内环境监测与报警装置</h2>
+      </header>
       <p class="lead">面向书库、档案室、药品柜等小型室内空间的低成本环境监测方案。装置实时监测温度、湿度与光照，超限时通过 OLED 与蜂鸣器分级报警。</p>
 
-      <figure class="feature-figure">
-        <img src="assets/img/env-monitor-1.jpg" alt="RA4M2 室内环境监测装置实物，开发板上连接 OLED 显示屏、温湿度与光照传感器" width="1280" height="578" loading="lazy" decoding="async">
-      </figure>
-
-      <div class="feature-grid">
-        <div>
-          <h3>项目亮点</h3>
-          <ul class="feature-list">
-            <li>三参数同步监测，每 2 秒采样一次</li>
-            <li>正常 / 预警 / 严重三级判定，加入迟滞抑制临界抖动</li>
-            <li>双软件 I²C 总线，DHT11 用 DWT 周期计数器解码</li>
-            <li>128×64 OLED 本地显示，预警慢滴、严重快滴</li>
+      <div class="feature-layout">
+        <figure class="feature-figure">
+          <img src="assets/img/env-monitor-1.jpg" alt="RA4M2 室内环境监测装置实物，开发板上连接 OLED 显示屏、温湿度与光照传感器" width="1280" height="578" loading="lazy" decoding="async">
+        </figure>
+        <div class="feature-side">
+          <div class="panel">
+            <h3 class="panel-title">项目亮点</h3>
+            <ul class="feature-list">
+              <li>三参数同步监测，每 2 秒采样一次</li>
+              <li>正常 / 预警 / 严重三级判定，加入迟滞抑制临界抖动</li>
+              <li>双软件 I²C 总线，DHT11 用 DWT 周期计数器解码</li>
+              <li>128×64 OLED 本地显示，预警慢滴、严重快滴</li>
+            </ul>
+          </div>
+          <ul class="fact-list">
+            <li><span class="label">主控</span><span>Renesas RA4M2</span></li>
+            <li><span class="label">传感</span><span>BH1750 / DHT11</span></li>
+            <li><span class="label">显示</span><span>SSD1306 OLED</span></li>
+            <li><span class="label">报警</span><span>有源蜂鸣器</span></li>
+            <li><span class="label">成本</span><span>约 60–80 元</span></li>
+            <li><span class="label">开发</span><span>e² studio / FSP 6.5</span></li>
           </ul>
         </div>
-        <ul class="fact-list">
-          <li><span class="label">主控</span><span>Renesas RA4M2</span></li>
-          <li><span class="label">传感</span><span>BH1750 / DHT11</span></li>
-          <li><span class="label">显示</span><span>SSD1306 OLED</span></li>
-          <li><span class="label">报警</span><span>有源蜂鸣器</span></li>
-          <li><span class="label">成本</span><span>约 60–80 元</span></li>
-          <li><span class="label">开发</span><span>e² studio / FSP 6.5</span></li>
-        </ul>
       </div>
 
       <ul class="gallery">
@@ -166,13 +173,16 @@
     </section>
 
     <section class="section">
-      <p class="eyebrow">写法建议</p>
-      <h2>怎么写得让人愿意看</h2>
+      <header class="section-head">
+        <p class="eyebrow"><span class="section-num">03</span> 写法建议</p>
+        <h2>怎么写得让人愿意看</h2>
+      </header>
       <p>用「问题 → 做法 → 结果」三段式，比罗列技术栈有说服力。数字最有分量：把响应时间从 800ms 降到 120ms、覆盖 3 个校区、跑了 6 个月。</p>
       <p>没有漂亮结果也不要紧，写清楚卡在哪里、你怎么定位、最后学了什么，同样有价值。</p>
     </section>
 
     <section class="section cta">
+      <p class="eyebrow"><span class="section-num">04</span> 下一步</p>
       <h2>想聊某个项目？</h2>
       <p class="hero-actions"><a class="btn" href="contact.html">联系我</a></p>
     </section>
@@ -180,13 +190,19 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; 2026 Ajax Jang</p>
-      <nav aria-label="页脚导航">
-        <a href="index.html">首页</a>
-        <a href="about.html">关于</a>
-        <a href="projects.html">项目</a>
-        <a href="contact.html">联系</a>
-      </nav>
+      <div class="footer-top">
+        <p class="footer-brand">Ajax Jang <span class="muted">· 通信工程 · 昆明</span></p>
+        <a class="back-top" href="#top">回到顶部 ↑</a>
+      </div>
+      <div class="footer-bottom">
+        <nav aria-label="页脚导航">
+          <a href="index.html">首页</a>
+          <a href="about.html">关于</a>
+          <a href="projects.html">项目</a>
+          <a href="contact.html">联系</a>
+        </nav>
+        <p>&copy; 2026 Ajax Jang</p>
+      </div>
     </div>
   </footer>
   <script src="assets/transition.js" defer></script>

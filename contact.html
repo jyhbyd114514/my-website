@@ -13,9 +13,9 @@
   <meta property="og:site_name" content="Ajax Jang">
   <meta property="og:title" content="联系 · Ajax Jang">
   <meta property="og:description" content="与 Ajax Jang 联系的方式：邮箱与 GitHub">
-  <link rel="stylesheet" href="assets/style.css?v=20261128aa">
+  <link rel="stylesheet" href="assets/style.css?v=20261128ab">
 </head>
-<body>
+<body id="top">
   <div class="lightning-accent" aria-hidden="true">
     <svg viewBox="0 0 40 900" preserveAspectRatio="none" focusable="false">
       <path class="lightning-blue" d="M13 0 L12 210 L2 255 L11 295 L10 580 L20 630 L7 670 L13 900"></path>
@@ -68,6 +68,10 @@
     </header>
 
     <section class="section">
+      <header class="section-head">
+        <p class="eyebrow"><span class="section-num">01</span> 联系方式</p>
+        <h2>找到我</h2>
+      </header>
       <ul class="contact-cards">
         <li class="contact-card">
           <p class="label">邮箱</p>
@@ -83,13 +87,16 @@
     </section>
 
     <section class="section">
-      <p class="eyebrow">说明</p>
-      <h2>写邮件时告诉我这些会更快</h2>
+      <header class="section-head">
+        <p class="eyebrow"><span class="section-num">02</span> 说明</p>
+        <h2>写邮件时告诉我这些会更快</h2>
+      </header>
       <p>你的场景是什么、想解决什么问题、期望的时间点。如果是技术问题，附上环境信息和报错原文。</p>
       <p class="muted">这页面的内容都会公开，别放手机号或私人地址。</p>
     </section>
 
     <section class="section cta">
+      <p class="eyebrow"><span class="section-num">03</span> 下一步</p>
       <h2>也可以先看看项目</h2>
       <p class="hero-actions"><a class="btn" href="projects.html">项目作品</a></p>
     </section>
@@ -97,13 +104,19 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; 2026 Ajax Jang</p>
-      <nav aria-label="页脚导航">
-        <a href="index.html">首页</a>
-        <a href="about.html">关于</a>
-        <a href="projects.html">项目</a>
-        <a href="contact.html">联系</a>
-      </nav>
+      <div class="footer-top">
+        <p class="footer-brand">Ajax Jang <span class="muted">· 通信工程 · 昆明</span></p>
+        <a class="back-top" href="#top">回到顶部 ↑</a>
+      </div>
+      <div class="footer-bottom">
+        <nav aria-label="页脚导航">
+          <a href="index.html">首页</a>
+          <a href="about.html">关于</a>
+          <a href="projects.html">项目</a>
+          <a href="contact.html">联系</a>
+        </nav>
+        <p>&copy; 2026 Ajax Jang</p>
+      </div>
     </div>
   </footer>
   <script src="assets/transition.js" defer></script>

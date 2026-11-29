@@ -13,9 +13,9 @@
   <meta property="og:site_name" content="Ajax Jang">
   <meta property="og:title" content="关于 · Ajax Jang">
   <meta property="og:description" content="Ajax Jang 的个人介绍与学习经历">
-  <link rel="stylesheet" href="assets/style.css?v=20261128aa">
+  <link rel="stylesheet" href="assets/style.css?v=20261128ab">
 </head>
-<body>
+<body id="top">
   <div class="lightning-accent" aria-hidden="true">
     <svg viewBox="0 0 40 900" preserveAspectRatio="none" focusable="false">
       <path class="lightning-blue" d="M12 0 L14 190 L24 240 L10 290 L8 530 L2 575 L11 615 L14 900"></path>
@@ -68,8 +68,10 @@
     </header>
 
     <section class="section">
-      <p class="eyebrow">个人介绍</p>
-      <h2>Ajax Jang</h2>
+      <header class="section-head">
+        <p class="eyebrow"><span class="section-num">01</span> 个人介绍</p>
+        <h2>Ajax Jang</h2>
+      </header>
       <div class="about-grid">
         <div>
           <p>我是 Ajax Jang，目前就读于昆明理工大学通信工程专业。</p>
@@ -84,8 +86,10 @@
     </section>
 
     <section class="section">
-      <p class="eyebrow">学习经历</p>
-      <h2>时间线</h2>
+      <header class="section-head">
+        <p class="eyebrow"><span class="section-num">02</span> 学习经历</p>
+        <h2>时间线</h2>
+      </header>
 
       <ol class="timeline">
         <li class="timeline-item">
@@ -113,21 +117,42 @@
     </section>
 
     <section class="section">
-      <p class="eyebrow">技能</p>
-      <h2>用过的东西</h2>
-      <ul class="tags tags-lg">
-        <li>HTML / CSS</li>
-        <li>JavaScript</li>
-        <li>C</li>
-        <li>STM32</li>
-        <li>Python</li>
-        <li>Git</li>
-        <li>Linux</li>
-      </ul>
-      <p class="muted">按「能独立完成」「用过」「了解」三个层次整理会更清楚，这行可以删掉。</p>
+      <header class="section-head">
+        <p class="eyebrow"><span class="section-num">03</span> 技能</p>
+        <h2>用过的东西</h2>
+      </header>
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h3>硬件 / 嵌入式</h3>
+          <ul class="tags">
+            <li>STM32</li>
+            <li>Renesas RA4M2</li>
+            <li>I²C · DHT11 · BH1750</li>
+            <li>SSD1306 OLED</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>软件 / 开发</h3>
+          <ul class="tags">
+            <li>C</li>
+            <li>Python</li>
+            <li>JavaScript</li>
+            <li>HTML / CSS</li>
+            <li>FSP · e² studio</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>工具 / 协作</h3>
+          <ul class="tags">
+            <li>Git</li>
+            <li>Linux</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section class="section cta">
+      <p class="eyebrow"><span class="section-num">04</span> 下一步</p>
       <h2>看看我做过什么</h2>
       <p class="hero-actions"><a class="btn" href="projects.html">项目作品</a></p>
     </section>
@@ -135,13 +160,19 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; 2026 Ajax Jang</p>
-      <nav aria-label="页脚导航">
-        <a href="index.html">首页</a>
-        <a href="about.html">关于</a>
-        <a href="projects.html">项目</a>
-        <a href="contact.html">联系</a>
-      </nav>
+      <div class="footer-top">
+        <p class="footer-brand">Ajax Jang <span class="muted">· 通信工程 · 昆明</span></p>
+        <a class="back-top" href="#top">回到顶部 ↑</a>
+      </div>
+      <div class="footer-bottom">
+        <nav aria-label="页脚导航">
+          <a href="index.html">首页</a>
+          <a href="about.html">关于</a>
+          <a href="projects.html">项目</a>
+          <a href="contact.html">联系</a>
+        </nav>
+        <p>&copy; 2026 Ajax Jang</p>
+      </div>
     </div>
   </footer>
   <script src="assets/transition.js" defer></script>
