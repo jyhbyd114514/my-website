@@ -1365,6 +1365,48 @@ main .btn:hover {
   color: #6a6a71;
 }
 
+.term-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 22px;
+  margin-left: 8px;
+  padding: 0;
+  border: 1px solid #2e2e32;
+  border-radius: 4px;
+  background-color: #202024;
+  color: #b9b9b0;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.term-toggle:hover,
+.term-toggle:focus-visible {
+  color: #fcee0a;
+  border-color: #fcee0a;
+}
+
+.term-toggle:focus-visible {
+  outline: 2px solid #fcee0a;
+  outline-offset: 2px;
+}
+
+.term-toggle svg {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.2s ease;
+}
+
+.term:not(.is-collapsed) .term-toggle svg {
+  transform: rotate(180deg);
+}
+
+.term.is-collapsed .term-body,
+.term.is-collapsed .term-resize {
+  display: none;
+}
+
 .term-drag-hint {
   display: none;
 }
@@ -1372,6 +1414,11 @@ main .btn:hover {
 @media (min-width: 900px) {
   .term-drag-hint {
     display: inline;
+  }
+
+  .hero-visual.is-collapsed,
+  .hero-visual .term.is-collapsed {
+    height: auto;
   }
 }
 

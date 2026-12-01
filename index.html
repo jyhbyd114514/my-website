@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="Ajax Jang 个人作品集封面">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://jyhbyd114514.github.io/my-website/index.html">
-  <link rel="stylesheet" href="assets/style.css?v=20261201d">
+  <link rel="stylesheet" href="assets/style.css?v=20261201e">
 </head>
 <body id="top">
   <div class="lightning-accent" aria-hidden="true">
@@ -81,15 +81,20 @@
           </p>
         </div>
 
-        <div class="hero-visual" aria-hidden="true">
-          <div class="term">
+        <div class="hero-visual">
+          <div class="term is-collapsed">
             <div class="term-bar">
               <span class="dot dot-r"></span>
               <span class="dot dot-y"></span>
               <span class="dot dot-g"></span>
               <span class="term-title">codex — zsh<span class="term-drag-hint"> · 可拖动 · 可缩放</span></span>
+              <button class="term-toggle" type="button" aria-expanded="false" aria-controls="term-body" aria-label="展开终端内容">
+                <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+                  <path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </button>
             </div>
-            <div class="term-body">
+            <div class="term-body" id="term-body">
               <p><span class="prompt">$</span> whoami</p>
               <p class="term-out">Ajax Jang · 通信工程</p>
               <p><span class="prompt">$</span> ls projects/</p>
@@ -246,6 +251,7 @@
 
       var bar = term.querySelector('.term-bar');
       var handle = term.querySelector('.term-resize');
+      var toggle = term.querySelector('.term-toggle');
       var key = 'heroTermPos';
       var desktop = window.matchMedia('(min-width: 900px)');
       var tx = 0;
@@ -301,6 +307,11 @@
       }
 
       function initSize() {
+        if (term.classList.contains('is-collapsed')) {
+          if (tw) visual.style.width = Math.round(tw) + 'px';
+          visual.style.height = '';
+          return;
+        }
         if (tw && th) {
           setSize(tw, th);
         } else {
@@ -331,8 +342,43 @@
         } catch (err) {}
       }
 
+      function setCollapsed(next) {
+        term.classList.toggle('is-collapsed', next);
+        visual.classList.toggle('is-collapsed', next);
+        if (toggle) {
+          toggle.setAttribute('aria-expanded', next ? 'false' : 'true');
+          toggle.setAttribute('aria-label', next ? '展开终端内容' : '收起终端内容');
+        }
+        if (next) {
+          visual.style.height = '';
+        } else if (tw && th) {
+          setSize(tw, th);
+        } else {
+          visual.style.width = '';
+          visual.style.height = '';
+          var r = visual.getBoundingClientRect();
+          tw = r.width;
+          th = r.height;
+        }
+        measure();
+        apply();
+        save();
+      }
+
+      if (toggle) {
+        toggle.addEventListener('pointerdown', function (e) {
+          e.stopPropagation();
+        });
+        toggle.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          setCollapsed(!term.classList.contains('is-collapsed'));
+        });
+      }
+
       bar.addEventListener('pointerdown', function (e) {
         if (!desktop.matches) return;
+        if (e.target.closest && e.target.closest('.term-toggle')) return;
         if (e.pointerType === 'mouse' && e.button !== 0) return;
         dragging = true;
         startX = e.clientX;
@@ -411,16 +457,16 @@
         handle.addEventListener('pointercancel', stopResize);
       }
 
-      bar.addEventListener('dblclick', function () {
+      bar.addEventListener('dblclick', function (event) {
         if (!desktop.matches) return;
+        if (event.target.closest && event.target.closest('.term-toggle')) return;
         tx = 0;
         ty = 0;
         visual.style.width = '';
         visual.style.height = '';
         term.style.transform = '';
-        var r = visual.getBoundingClientRect();
-        tw = r.width;
-        th = r.height;
+        tw = 0;
+        th = 0;
         try {
           localStorage.removeItem(key);
         } catch (err) {}
@@ -442,6 +488,7 @@
       window.addEventListener('resize', onViewportChange);
 
       load();
+      visual.classList.toggle('is-collapsed', term.classList.contains('is-collapsed'));
       if (desktop.matches) {
         initSize();
         measure();
