@@ -820,6 +820,10 @@ main a:hover {
 .cyber-title {
   position: relative;
   display: inline-block;
+  /* background-clip: text 只绘制盒子内部，斜体末字外溢会被裁成透明，
+     这里用内边距把绘制区域撑到字形外侧，再用负外边距抵消对布局的影响 */
+  padding: 0.06em 0.16em 0.1em 0.04em;
+  margin: -0.06em -0.16em -0.1em -0.04em;
   font-family: Impact, "Arial Narrow", "Segoe UI Black",
     "Bahnschrift SemiCondensed", sans-serif;
   font-style: italic;
