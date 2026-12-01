@@ -9,7 +9,7 @@
 | `index.html` | 首页与个人简介摘要 |
 | `about.html` | 个人介绍与学习经历 |
 | `projects.html` | 项目作品与说明 |
-| `contact.html` | 公开邮箱与 GitHub 链接 |
+| `contact.html` | 公开 B 站与 GitHub 链接 |
 | `assets/style.css` | 四页共用样式 |
 
 ## 本地预览

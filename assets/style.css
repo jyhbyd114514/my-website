@@ -2399,3 +2399,25 @@ main > section:not(.hero) {
     animation: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   联系页：B 站卡片横幅
+   -------------------------------------------------------------------------- */
+
+.contact-card--wide {
+  grid-column: 1 / -1;
+}
+
+.bili-banner {
+  margin: 16px 0 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+
+.bili-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
