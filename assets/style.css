@@ -2425,3 +2425,26 @@ main > section:not(.hero) {
   width: 100%;
   height: auto;
 }
+
+/* --------------------------------------------------------------------------
+   404 页面
+   -------------------------------------------------------------------------- */
+
+.page-hero--error .page-hero-bg {
+  --hero-image: url("img/hero-bg.jpg?v=2");
+}
+
+.page-hero--image .hero-actions {
+  margin-top: 28px;
+}
+
+.page-hero--image .btn-ghost {
+  color: #f7f4e8;
+  border-color: rgba(247, 244, 232, 0.65);
+}
+
+.page-hero--image .btn-ghost:hover {
+  background: var(--accent);
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+}

@@ -1,6 +1,6 @@
 # my-website
 
-个人作品集网站，纯 HTML + CSS，四个独立页面共用一份样式。
+个人作品集网站，纯 HTML + CSS + 少量原生 JavaScript，无构建步骤，四个独立页面共用一份样式。
 
 ## 页面
 
@@ -10,7 +10,10 @@
 | `about.html` | 个人介绍与学习经历 |
 | `projects.html` | 项目作品与说明 |
 | `contact.html` | 公开 B 站与 GitHub 链接 |
+| `404.html` | 自定义 404 页面（GitHub Pages 会自动使用） |
 | `assets/style.css` | 四页共用样式 |
+| `assets/transition.js` | 页面进入的故障转场 |
+| `assets/projects.js` | 项目页的卡片切换与深链接定位 |
 
 ## 本地预览
 

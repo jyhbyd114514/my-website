@@ -36,6 +36,18 @@
     return -1;
   }
 
+  function scrollToTarget(target, instant) {
+    if (instant || reduceMotion) {
+      var root = document.documentElement;
+      var previous = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      target.scrollIntoView({ block: 'start' });
+      root.style.scrollBehavior = previous;
+      return;
+    }
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   function activate(index, options) {
     options = options || {};
 
@@ -65,20 +77,23 @@
     }
 
     if (!options.noScroll) {
-      var top = current.getBoundingClientRect().top;
-      if (top > window.innerHeight * 0.75 || top < 0) {
-        current.scrollIntoView({
-          behavior: reduceMotion ? 'auto' : 'smooth',
-          block: 'start'
-        });
+      var target = document.getElementById('details') || current;
+      var top = target.getBoundingClientRect().top;
+      if (top > window.innerHeight * 0.6 || top < 0) {
+        scrollToTarget(target, options.instant);
       }
     }
   }
 
-  function activateFromHash() {
+  function activateFromHash(options) {
+    options = options || {};
     var index = findIndexById(window.location.hash.replace('#', ''));
     if (index < 0) return false;
-    activate(index, { silent: true, noScroll: true });
+    activate(index, {
+      silent: true,
+      noScroll: options.noScroll,
+      instant: options.instant
+    });
     return true;
   }
 
@@ -117,12 +132,12 @@
   window.addEventListener('hashchange', activateFromHash);
 
   window.addEventListener('pageshow', function (event) {
-    if (event.persisted && !activateFromHash()) {
+    if (event.persisted && !activateFromHash({ noScroll: true })) {
       activate(0, { silent: true, noScroll: true });
     }
   });
 
-  if (!activateFromHash()) {
+  if (!activateFromHash({ instant: true })) {
     activate(0, { silent: true, noScroll: true });
   }
 })();
