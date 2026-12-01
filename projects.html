@@ -13,7 +13,7 @@
   <meta property="og:site_name" content="Ajax Jang">
   <meta property="og:title" content="项目 · Ajax Jang">
   <meta property="og:description" content="Ajax Jang 的项目作品与说明">
-  <link rel="stylesheet" href="assets/style.css?v=20261128ab">
+  <link rel="stylesheet" href="assets/style.css?v=20261201a">
 </head>
 <body id="top">
   <div class="lightning-accent" aria-hidden="true">
@@ -72,117 +72,235 @@
         <p class="eyebrow"><span class="section-num">01</span> 项目一览</p>
         <h2>全部作品</h2>
       </header>
-      <ul class="card-grid">
-        <li class="p-card">
-          <div class="p-cover has-img">
-            <img src="assets/img/env-monitor-1.jpg" alt="RA4M2 室内环境监测装置实物，展示开发板、OLED 屏幕与传感器" width="1280" height="578" loading="lazy" decoding="async">
-          </div>
-          <div class="p-body">
-            <div class="p-head">
-              <h3>室内环境监测装置</h3>
-              <span class="status">已完成</span>
+      <p class="project-hint">点击任意卡片，下方会切换到对应作品的详细介绍。</p>
+      <ul class="card-grid project-picker" role="tablist" aria-label="选择要查看的项目">
+        <li class="p-card" role="presentation">
+          <a class="p-card-link" href="#project-env" role="tab" id="tab-env" aria-controls="project-env" aria-selected="true">
+            <div class="p-cover has-img">
+              <img src="assets/img/env-monitor-1.jpg" alt="RA4M2 室内环境监测装置实物，展示开发板、OLED 屏幕与传感器" width="1280" height="578" loading="lazy" decoding="async">
             </div>
-            <p>基于瑞萨 RA4M2，实时监测温度、湿度与光照，按三级阈值声光报警。</p>
-            <ul class="tags">
-              <li>RA4M2</li>
-              <li>C</li>
-              <li>I²C</li>
-            </ul>
-          </div>
+            <div class="p-body">
+              <div class="p-head">
+                <h3>室内环境监测装置</h3>
+                <span class="status">已完成</span>
+              </div>
+              <p>基于瑞萨 RA4M2，实时监测温度、湿度与光照，按三级阈值声光报警。</p>
+              <ul class="tags">
+                <li>RA4M2</li>
+                <li>C</li>
+                <li>I²C</li>
+              </ul>
+              <span class="p-card-action">查看详情 →</span>
+            </div>
+          </a>
         </li>
 
-        <li class="p-card">
-          <div class="p-cover cover-2" aria-hidden="true">02</div>
-          <div class="p-body">
-            <div class="p-head">
-              <h3>AI 桌宠小助手</h3>
-              <span class="status">制作中</span>
+        <li class="p-card" role="presentation">
+          <a class="p-card-link" href="#project-pet" role="tab" id="tab-pet" aria-controls="project-pet" aria-selected="false">
+            <div class="p-cover cover-2" aria-hidden="true">02</div>
+            <div class="p-body">
+              <div class="p-head">
+                <h3>AI 桌宠小助手</h3>
+                <span class="status">制作中</span>
+              </div>
+              <p>制作中的桌面 AI 小助手，用前端技术实现互动。</p>
+              <ul class="tags">
+                <li>前端</li>
+                <li>JavaScript</li>
+              </ul>
+              <span class="p-card-action">查看详情 →</span>
             </div>
-            <p>制作中的桌面 AI 小助手，用前端技术实现互动。</p>
-            <ul class="tags">
-              <li>前端</li>
-              <li>JavaScript</li>
-            </ul>
-          </div>
+          </a>
         </li>
 
-        <li class="p-card">
-          <div class="p-cover cover-3" aria-hidden="true">03</div>
-          <div class="p-body">
-            <div class="p-head">
-              <h3>待定项目</h3>
-              <span class="status">构思中</span>
+        <li class="p-card" role="presentation">
+          <a class="p-card-link" href="#project-tool" role="tab" id="tab-tool" aria-controls="project-tool" aria-selected="false">
+            <div class="p-cover cover-3" aria-hidden="true">03</div>
+            <div class="p-body">
+              <div class="p-head">
+                <h3>待定项目</h3>
+                <span class="status">构思中</span>
+              </div>
+              <p>正在构思做什么好呢，暂定用 Python 做一个实用小工具。</p>
+              <ul class="tags">
+                <li>工具</li>
+                <li>Python</li>
+              </ul>
+              <span class="p-card-action">查看详情 →</span>
             </div>
-            <p>正在构思做什么好呢，暂定用 Python 做一个实用小工具。</p>
-            <ul class="tags">
-              <li>工具</li>
-              <li>Python</li>
-            </ul>
-          </div>
+          </a>
         </li>
       </ul>
     </section>
 
-    <section class="section">
+    <section class="section" id="details">
       <header class="section-head">
-        <p class="eyebrow"><span class="section-num">02</span> 重点项目</p>
-        <h2>室内环境监测与报警装置</h2>
+        <p class="eyebrow"><span class="section-num">02</span> 作品详情</p>
+        <h2>深入了解每个项目</h2>
       </header>
-      <p class="lead">面向书库、档案室、药品柜等小型室内空间的低成本环境监测方案。装置实时监测温度、湿度与光照，超限时通过 OLED 与蜂鸣器分级报警。</p>
-
-      <div class="feature-layout">
-        <figure class="feature-figure">
-          <img src="assets/img/env-monitor-1.jpg" alt="RA4M2 室内环境监测装置实物，开发板上连接 OLED 显示屏、温湿度与光照传感器" width="1280" height="578" loading="lazy" decoding="async">
-        </figure>
-        <div class="feature-side">
-          <div class="panel">
-            <h3 class="panel-title">项目亮点</h3>
-            <ul class="feature-list">
-              <li>三参数同步监测，每 2 秒采样一次</li>
-              <li>正常 / 预警 / 严重三级判定，加入迟滞抑制临界抖动</li>
-              <li>双软件 I²C 总线，DHT11 用 DWT 周期计数器解码</li>
-              <li>128×64 OLED 本地显示，预警慢滴、严重快滴</li>
-            </ul>
+      <div class="project-panels" id="project-panels">
+        <article class="project-panel" id="project-env" role="tabpanel" aria-labelledby="tab-env" tabindex="0">
+          <div class="project-panel-head">
+            <h3 class="project-panel-title">室内环境监测与报警装置</h3>
+            <span class="status">已完成</span>
           </div>
-          <ul class="fact-list">
-            <li><span class="label">主控</span><span>Renesas RA4M2</span></li>
-            <li><span class="label">传感</span><span>BH1750 / DHT11</span></li>
-            <li><span class="label">显示</span><span>SSD1306 OLED</span></li>
-            <li><span class="label">报警</span><span>有源蜂鸣器</span></li>
-            <li><span class="label">成本</span><span>约 60–80 元</span></li>
-            <li><span class="label">开发</span><span>e² studio / FSP 6.5</span></li>
+          <p class="lead">面向书库、档案室、药品柜等小型室内空间的低成本环境监测方案。装置实时监测温度、湿度与光照，超限时通过 OLED 与蜂鸣器分级报警。</p>
+
+          <ul class="project-overview">
+            <li>
+              <h4>问题</h4>
+              <p>小型存放空间对温湿度和光照比较敏感，靠人工巡检很难及时发现超标。</p>
+            </li>
+            <li>
+              <h4>做法</h4>
+              <p>以 RA4M2 为主控，用软件 I²C 驱动 DHT11 与 BH1750，按三级阈值判断并在 OLED 上显示。</p>
+            </li>
+            <li>
+              <h4>结果</h4>
+              <p>约 60–80 元完成原型，每 2 秒采样一次，越限时蜂鸣器分级报警。</p>
+            </li>
           </ul>
-        </div>
+
+          <div class="feature-layout">
+            <figure class="feature-figure">
+              <img src="assets/img/env-monitor-1.jpg" alt="RA4M2 室内环境监测装置实物，开发板上连接 OLED 显示屏、温湿度与光照传感器" width="1280" height="578" loading="lazy" decoding="async">
+            </figure>
+            <div class="feature-side">
+              <div class="panel">
+                <h3 class="panel-title">项目亮点</h3>
+                <ul class="feature-list">
+                  <li>三参数同步监测，每 2 秒采样一次</li>
+                  <li>正常 / 预警 / 严重三级判定，加入迟滞抑制临界抖动</li>
+                  <li>双软件 I²C 总线，DHT11 用 DWT 周期计数器解码</li>
+                  <li>128×64 OLED 本地显示，预警慢滴、严重快滴</li>
+                </ul>
+              </div>
+              <ul class="fact-list">
+                <li><span class="label">主控</span><span>Renesas RA4M2</span></li>
+                <li><span class="label">传感</span><span>BH1750 / DHT11</span></li>
+                <li><span class="label">显示</span><span>SSD1306 OLED</span></li>
+                <li><span class="label">报警</span><span>有源蜂鸣器</span></li>
+                <li><span class="label">成本</span><span>约 60–80 元</span></li>
+                <li><span class="label">开发</span><span>e² studio / FSP 6.5</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <ul class="gallery">
+            <li><img src="assets/img/env-monitor-2.jpg" alt="环境监测装置俯视图，可见开发板与各传感器连线" width="1280" height="578" loading="lazy" decoding="async"></li>
+            <li><img src="assets/img/env-monitor-3.jpg" alt="环境监测装置与作品说明书" width="1280" height="578" loading="lazy" decoding="async"></li>
+            <li><img src="assets/img/env-monitor-4.jpg" alt="RA4M2 开发板背面引脚特写" width="1280" height="578" loading="lazy" decoding="async"></li>
+          </ul>
+
+          <ul class="tags tags-lg">
+            <li>Renesas RA4M2</li>
+            <li>C</li>
+            <li>FSP</li>
+            <li>I²C</li>
+            <li>DHT11</li>
+            <li>BH1750</li>
+            <li>SSD1306</li>
+          </ul>
+        </article>
+
+        <article class="project-panel" id="project-pet" role="tabpanel" aria-labelledby="tab-pet" tabindex="0" hidden>
+          <div class="project-panel-head">
+            <h3 class="project-panel-title">AI 桌宠小助手</h3>
+            <span class="status">制作中</span>
+          </div>
+          <p class="lead">一个常驻桌面的网页小助手，用前端技术实现互动，让学习与写代码时的状态展示、提醒变得更有趣。</p>
+
+          <ul class="project-overview">
+            <li>
+              <h4>目标</h4>
+              <p>把枯燥的计时和提醒变成有反馈的互动，让长时间学习更容易坚持。</p>
+            </li>
+            <li>
+              <h4>做法</h4>
+              <p>用 HTML、CSS 和 JavaScript 搭一个小宠物界面，支持点击、拖拽等基础互动。</p>
+            </li>
+            <li>
+              <h4>进度</h4>
+              <p>目前在做方案与页面设计，功能会边做边调整，下面暂列计划清单。</p>
+            </li>
+          </ul>
+
+          <div class="feature-layout">
+            <div class="panel">
+              <h3 class="panel-title">计划功能（待定）</h3>
+              <ul class="feature-list">
+                <li>桌宠形象与待机动画</li>
+                <li>番茄钟与定时提醒</li>
+                <li>点击、拖拽等互动反馈</li>
+                <li>专注时长等简单状态展示</li>
+              </ul>
+            </div>
+            <ul class="fact-list">
+              <li><span class="label">形态</span><span>网页桌面小宠物</span></li>
+              <li><span class="label">技术</span><span>HTML / CSS / JavaScript</span></li>
+              <li><span class="label">状态</span><span>制作中</span></li>
+            </ul>
+          </div>
+
+          <ul class="tags tags-lg">
+            <li>前端</li>
+            <li>JavaScript</li>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>交互设计</li>
+          </ul>
+        </article>
+
+        <article class="project-panel" id="project-tool" role="tabpanel" aria-labelledby="tab-tool" tabindex="0" hidden>
+          <div class="project-panel-head">
+            <h3 class="project-panel-title">待定项目</h3>
+            <span class="status">构思中</span>
+          </div>
+          <p class="lead">计划用 Python 写一个日常用得到的实用小工具，目前还在挑选题目。</p>
+
+          <ul class="project-overview">
+            <li>
+              <h4>出发点</h4>
+              <p>学习和生活里有些重复的小事，手动处理既费时间，也容易出错。</p>
+            </li>
+            <li>
+              <h4>想法</h4>
+              <p>做一个体积小、打开就能用的 Python 工具，优先保证真的有人用得上。</p>
+            </li>
+            <li>
+              <h4>进度</h4>
+              <p>方向还在构思，确定题目后开始动手，下面先列几个备选。</p>
+            </li>
+          </ul>
+
+          <div class="feature-layout">
+            <div class="panel">
+              <h3 class="panel-title">备选方向</h3>
+              <ul class="feature-list">
+                <li>文件批量整理与重命名</li>
+                <li>课程作业辅助小脚本</li>
+                <li>成绩、数据统计小工具</li>
+              </ul>
+            </div>
+            <ul class="fact-list">
+              <li><span class="label">语言</span><span>Python</span></li>
+              <li><span class="label">形态</span><span>命令行小工具</span></li>
+              <li><span class="label">状态</span><span>构思中</span></li>
+            </ul>
+          </div>
+
+          <ul class="tags tags-lg">
+            <li>工具</li>
+            <li>Python</li>
+          </ul>
+
+          <p><a class="arrow-link" href="contact.html">有想看的工具？来联系页提个建议</a></p>
+        </article>
       </div>
-
-      <ul class="gallery">
-        <li><img src="assets/img/env-monitor-2.jpg" alt="环境监测装置俯视图，可见开发板与各传感器连线" width="1280" height="578" loading="lazy" decoding="async"></li>
-        <li><img src="assets/img/env-monitor-3.jpg" alt="环境监测装置与作品说明书" width="1280" height="578" loading="lazy" decoding="async"></li>
-        <li><img src="assets/img/env-monitor-4.jpg" alt="RA4M2 开发板背面引脚特写" width="1280" height="578" loading="lazy" decoding="async"></li>
-      </ul>
-
-      <ul class="tags tags-lg">
-        <li>Renesas RA4M2</li>
-        <li>C</li>
-        <li>FSP</li>
-        <li>I²C</li>
-        <li>DHT11</li>
-        <li>BH1750</li>
-        <li>SSD1306</li>
-      </ul>
-    </section>
-
-    <section class="section">
-      <header class="section-head">
-        <p class="eyebrow"><span class="section-num">03</span> 写法建议</p>
-        <h2>怎么写得让人愿意看</h2>
-      </header>
-      <p>用「问题 → 做法 → 结果」三段式，比罗列技术栈有说服力。数字最有分量：把响应时间从 800ms 降到 120ms、覆盖 3 个校区、跑了 6 个月。</p>
-      <p>没有漂亮结果也不要紧，写清楚卡在哪里、你怎么定位、最后学了什么，同样有价值。</p>
     </section>
 
     <section class="section cta">
-      <p class="eyebrow"><span class="section-num">04</span> 下一步</p>
+      <p class="eyebrow"><span class="section-num">03</span> 下一步</p>
       <h2>想聊某个项目？</h2>
       <p class="hero-actions"><a class="btn" href="contact.html">联系我</a></p>
     </section>
@@ -206,5 +324,6 @@
     </div>
   </footer>
   <script src="assets/transition.js" defer></script>
+  <script src="assets/projects.js" defer></script>
 </body>
 </html>
