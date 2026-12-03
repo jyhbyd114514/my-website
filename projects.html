@@ -107,13 +107,13 @@
             <div class="p-cover cover-2" aria-hidden="true">02</div>
             <div class="p-body">
               <div class="p-head">
-                <h3>AI 桌宠小助手</h3>
-                <span class="status">制作中</span>
+                <h3>摩羯 Capri · 桌面 AI 伴侣</h3>
+                <span class="status">进行中</span>
               </div>
-              <p>制作中的桌面 AI 小助手，用前端技术实现互动。</p>
+              <p>常驻桌面的 AI 伴侣，本地跑 7B 大模型，能聊、能记事、能写文档。</p>
               <ul class="tags">
-                <li>前端</li>
-                <li>JavaScript</li>
+                <li>Electron</li>
+                <li>Python</li>
               </ul>
               <span class="p-card-action">查看详情 →</span>
             </div>
@@ -212,49 +212,60 @@
 
         <article class="project-panel" id="project-pet" role="tabpanel" aria-labelledby="tab-pet" tabindex="0" hidden>
           <div class="project-panel-head">
-            <h3 class="project-panel-title">AI 桌宠小助手</h3>
-            <span class="status">制作中</span>
+            <h3 class="project-panel-title">摩羯 Capri · 桌面 AI 伴侣</h3>
+            <span class="status">进行中</span>
           </div>
-          <p class="lead">一个常驻桌面的网页小助手，用前端技术实现互动，让学习与写代码时的状态展示、提醒变得更有趣。</p>
+          <p class="lead">一个真正住在桌面上的 AI 伴侣：透明悬浮窗、会呼吸会眨眼、点一下会坐下来陪你聊天。整套推理跑在本机，对话不经过任何云端服务。</p>
 
           <ul class="project-overview">
             <li>
-              <h4>目标</h4>
-              <p>把枯燥的计时和提醒变成有反馈的互动，让长时间学习更容易坚持。</p>
+              <h4>问题</h4>
+              <p>想要一个“活着的”桌面搭子，而不是又一个网页聊天框；同时不希望把日常对话和写的文档发到别人的服务器上。</p>
             </li>
             <li>
               <h4>做法</h4>
-              <p>用 HTML、CSS 和 JavaScript 搭一个小宠物界面，支持点击、拖拽等基础互动。</p>
+              <p>本地 llama.cpp 跑 Qwen2.5-7B 量化模型，Electron 做无边框透明悬浮窗，Python 做后端。关键是把时间、算数、待办、写文件这类确定性的事情从模型手里接出来，交给规则层处理。</p>
             </li>
             <li>
-              <h4>进度</h4>
-              <p>目前在做方案与页面设计，功能会边做边调整，下面暂列计划清单。</p>
+              <h4>结果</h4>
+              <p>约一千五百行代码，四十条验收清单全部通过；待机动画由视频抽帧得到九十七帧，点她坐下、收起站起，说话时用日语语音。</p>
             </li>
           </ul>
 
           <div class="feature-layout">
-            <div class="panel">
-              <h3 class="panel-title">计划功能（待定）</h3>
-              <ul class="feature-list">
-                <li>桌宠形象与待机动画</li>
-                <li>番茄钟与定时提醒</li>
-                <li>点击、拖拽等互动反馈</li>
-                <li>专注时长等简单状态展示</li>
+            <figure class="feature-figure">
+              <img src="assets/img/capri-pet-idle.png" alt="摩羯 Capri 桌宠在桌面上的待机画面，洋红色尖刺发型与绿色几何面罩的赛博角色，深色网格背景" width="1200" height="800" loading="lazy" decoding="async">
+            </figure>
+            <div class="feature-side">
+              <div class="panel">
+                <h3 class="panel-title">项目亮点</h3>
+                <ul class="feature-list">
+                  <li>全本地推理，不联网、不调用任何云端 API</li>
+                  <li>意图路由层：时间、算数、待办、写文件走确定性逻辑，不靠模型猜</li>
+                  <li>九十七帧视频抽帧待机动画，正放倒放组成无缝循环</li>
+                  <li>点她坐下展开聊天，收起重新站起，日语语音由 Edge-TTS 合成</li>
+                  <li>写文档时用注册表查真实桌面路径，只允许写白名单目录</li>
+                </ul>
+              </div>
+              <ul class="fact-list">
+                <li><span class="label">形态</span><span>Electron 无边框透明悬浮窗</span></li>
+                <li><span class="label">模型</span><span>Qwen2.5-7B-Instruct Q4_K_M</span></li>
+                <li><span class="label">推理</span><span>llama.cpp + Vulkan</span></li>
+                <li><span class="label">后端</span><span>Python 3.10</span></li>
+                <li><span class="label">语音</span><span>Edge-TTS（日语）</span></li>
+                <li><span class="label">规模</span><span>约 1500 行代码</span></li>
               </ul>
             </div>
-            <ul class="fact-list">
-              <li><span class="label">形态</span><span>网页桌面小宠物</span></li>
-              <li><span class="label">技术</span><span>HTML / CSS / JavaScript</span></li>
-              <li><span class="label">状态</span><span>制作中</span></li>
-            </ul>
           </div>
 
           <ul class="tags tags-lg">
-            <li>前端</li>
-            <li>JavaScript</li>
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>交互设计</li>
+            <li>Electron</li>
+            <li>Python</li>
+            <li>llama.cpp</li>
+            <li>本地大模型</li>
+            <li>桌面应用</li>
+            <li>AI 伴侣</li>
+            <li>Edge-TTS</li>
           </ul>
         </article>
 
