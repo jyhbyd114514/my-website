@@ -13,7 +13,14 @@
   <meta property="og:site_name" content="Ajax Jang">
   <meta property="og:title" content="首页 · Ajax Jang">
   <meta property="og:description" content="Ajax Jang 的个人作品集：通信工程专业，昆明理工大学在读。">
-  <link rel="stylesheet" href="assets/style.css?v=20261128ab">
+  <meta property="og:url" content="https://jyhbyd114514.github.io/my-website/index.html">
+  <meta property="og:image" content="https://jyhbyd114514.github.io/my-website/assets/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ajax Jang 个人作品集封面">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jyhbyd114514.github.io/my-website/index.html">
+  <link rel="stylesheet" href="assets/style.css?v=20261201f">
 </head>
 <body id="top">
   <div class="lightning-accent" aria-hidden="true">
@@ -74,25 +81,6 @@
           </p>
         </div>
 
-        <div class="hero-visual" aria-hidden="true">
-          <div class="term">
-            <div class="term-bar">
-              <span class="dot dot-r"></span>
-              <span class="dot dot-y"></span>
-              <span class="dot dot-g"></span>
-              <span class="term-title">codex — zsh<span class="term-drag-hint"> · 可拖动 · 可缩放</span></span>
-            </div>
-            <div class="term-body">
-              <p><span class="prompt">$</span> whoami</p>
-              <p class="term-out">Ajax Jang · 通信工程</p>
-              <p><span class="prompt">$</span> ls projects/</p>
-              <p class="term-out">env-monitor/  ·  更多整理中</p>
-              <p><span class="prompt">$</span> git log --oneline -1</p>
-              <p class="term-out">正在把想法变成能跑的东西<span class="caret"></span></p>
-            </div>
-            <span class="term-resize" aria-hidden="true"></span>
-          </div>
-        </div>
       </div>
 
       <ul class="stats">
@@ -140,50 +128,62 @@
 
       <ul class="card-grid">
         <li class="p-card">
-          <div class="p-cover has-img">
-            <img src="assets/img/env-monitor-1.jpg" alt="RA4M2 室内环境监测装置实物，展示开发板、OLED 屏幕与传感器" width="1280" height="578" loading="lazy" decoding="async">
-          </div>
-          <div class="p-body">
-            <div class="p-head">
-              <h3>室内环境监测装置</h3>
-              <span class="status">已完成</span>
+          <a class="p-card-link" href="projects.html#project-env">
+            <div class="p-cover has-img">
+              <img src="assets/img/env-monitor-1.jpg" alt="RA4M2 室内环境监测装置实物，展示开发板、OLED 屏幕与传感器" width="1280" height="578" loading="lazy" decoding="async">
             </div>
-            <p>基于瑞萨 RA4M2，实时监测温度、湿度与光照，按三级阈值声光报警。</p>
-            <ul class="tags">
-              <li>RA4M2</li>
-              <li>C</li>
-              <li>I²C</li>
-            </ul>
-          </div>
+            <div class="p-body">
+              <div class="p-head">
+                <h3>室内环境监测装置</h3>
+                <span class="status">已完成</span>
+              </div>
+              <p>基于瑞萨 RA4M2，实时监测温度、湿度与光照，按三级阈值声光报警。</p>
+              <ul class="tags">
+                <li>RA4M2</li>
+                <li>C</li>
+                <li>I²C</li>
+              </ul>
+              <span class="p-card-action">查看详情 →</span>
+            </div>
+          </a>
         </li>
 
         <li class="p-card">
-          <div class="p-cover has-img">
-            <img src="assets/img/capri-pet-cover.png" alt="摩羯 Capri 桌宠封面：赛博网格背景中的洋红尖刺发型角色" width="1200" height="360" loading="lazy" decoding="async">
-          </div>
-          <div class="p-body">
-            <div class="p-head">
-              <h3>摩羯 Capri · 桌面 AI 伴侣</h3>
-              <span class="status">进行中</span>
+          <a class="p-card-link" href="projects.html#project-pet">
+            <div class="p-cover has-img">
+              <img src="assets/img/capri-pet-cover.png" alt="摩羯 Capri 桌宠封面：赛博网格背景中的洋红尖刺发型角色" width="1200" height="360" loading="lazy" decoding="async">
             </div>
-            <p>常驻桌面的 AI 伴侣，本地跑 7B 大模型，能聊、能记事、能写文档。</p>
-            <ul class="tags">
-              <li>Electron</li>
-              <li>Python</li>
-            </ul>
-          </div>
+            <div class="p-body">
+              <div class="p-head">
+                <h3>摩羯 Capri · 桌面 AI 伴侣</h3>
+                <span class="status">进行中</span>
+              </div>
+              <p>常驻桌面的 AI 伴侣，本地跑 7B 大模型，能聊、能记事、能写文档。</p>
+              <ul class="tags">
+                <li>Electron</li>
+                <li>Python</li>
+              </ul>
+              <span class="p-card-action">查看详情 →</span>
+            </div>
+          </a>
         </li>
 
         <li class="p-card">
-          <div class="p-cover cover-3" aria-hidden="true">03</div>
-          <div class="p-body">
-            <h3>【项目三】</h3>
-            <p>正在构思做什么好呢</p>
-            <ul class="tags">
-              <li>工具</li>
-              <li>Python</li>
-            </ul>
-          </div>
+          <a class="p-card-link" href="projects.html#project-tool">
+            <div class="p-cover cover-3" aria-hidden="true">03</div>
+            <div class="p-body">
+              <div class="p-head">
+                <h3>待定项目</h3>
+                <span class="status">构思中</span>
+              </div>
+              <p>正在构思做什么好呢，暂定用 Python 做一个实用小工具。</p>
+              <ul class="tags">
+                <li>工具</li>
+                <li>Python</li>
+              </ul>
+              <span class="p-card-action">查看详情 →</span>
+            </div>
+          </a>
         </li>
       </ul>
 
@@ -193,7 +193,7 @@
     <section class="section cta">
       <p class="eyebrow"><span class="section-num">03</span> 下一步</p>
       <h2>有想法，或者只是想聊聊？</h2>
-      <p class="lead">邮件最快，GitHub 上能看到我最近在写什么。</p>
+      <p class="lead">B 站上能看到我的视频和动态，GitHub 上能看到我最近在写什么。</p>
       <p class="hero-actions">
         <a class="btn" href="contact.html">联系方式</a>
         <a class="btn btn-ghost" href="https://github.com/jyhbyd114514" rel="noopener">GitHub</a>
@@ -220,218 +220,6 @@
     </div>
   </footer>
 
-  <script>
-    (function () {
-      var hero = document.querySelector('.hero');
-      var visual = document.querySelector('.hero-visual');
-      var term = visual ? visual.querySelector('.term') : null;
-      if (!hero || !visual || !term) return;
-
-      var bar = term.querySelector('.term-bar');
-      var handle = term.querySelector('.term-resize');
-      var key = 'heroTermPos';
-      var desktop = window.matchMedia('(min-width: 900px)');
-      var tx = 0;
-      var ty = 0;
-      var tw = 0;
-      var th = 0;
-      var base = null;
-      var dragging = false;
-      var resizing = false;
-      var startX = 0;
-      var startY = 0;
-      var startTx = 0;
-      var startTy = 0;
-      var startW = 0;
-      var startH = 0;
-
-      function clamp(v, lo, hi) {
-        return Math.max(lo, Math.min(v, hi));
-      }
-
-      function measure() {
-        var prev = term.style.transform;
-        term.style.transform = 'none';
-        var t = term.getBoundingClientRect();
-        var h = hero.getBoundingClientRect();
-        base = {
-          left: t.left - h.left,
-          top: t.top - h.top,
-          width: t.width,
-          height: t.height,
-          heroW: h.width,
-          heroH: h.height
-        };
-        term.style.transform = prev;
-      }
-
-      function apply() {
-        if (!base) measure();
-        var minX = -base.left;
-        var maxX = base.heroW - base.width - base.left;
-        var minY = -base.top;
-        var maxY = base.heroH - base.height - base.top;
-        tx = clamp(tx, Math.min(minX, 0), Math.max(maxX, 0));
-        ty = clamp(ty, Math.min(minY, 0), Math.max(maxY, 0));
-        term.style.transform = 'translate(' + tx + 'px, ' + ty + 'px)';
-      }
-
-      function setSize(w, h) {
-        tw = Math.round(w);
-        th = Math.round(h);
-        visual.style.width = tw + 'px';
-        visual.style.height = th + 'px';
-      }
-
-      function initSize() {
-        if (tw && th) {
-          setSize(tw, th);
-        } else {
-          var r = visual.getBoundingClientRect();
-          tw = r.width;
-          th = r.height;
-        }
-      }
-
-      function load() {
-        try {
-          var saved = JSON.parse(localStorage.getItem(key) || 'null');
-          if (!saved) return;
-          if (typeof saved.x === 'number' && typeof saved.y === 'number') {
-            tx = saved.x;
-            ty = saved.y;
-          }
-          if (typeof saved.w === 'number' && typeof saved.h === 'number') {
-            tw = saved.w;
-            th = saved.h;
-          }
-        } catch (err) {}
-      }
-
-      function save() {
-        try {
-          localStorage.setItem(key, JSON.stringify({ x: tx, y: ty, w: tw, h: th }));
-        } catch (err) {}
-      }
-
-      bar.addEventListener('pointerdown', function (e) {
-        if (!desktop.matches) return;
-        if (e.pointerType === 'mouse' && e.button !== 0) return;
-        dragging = true;
-        startX = e.clientX;
-        startY = e.clientY;
-        startTx = tx;
-        startTy = ty;
-        term.classList.add('is-dragging');
-        try {
-          bar.setPointerCapture(e.pointerId);
-        } catch (err) {}
-        e.preventDefault();
-      });
-
-      bar.addEventListener('pointermove', function (e) {
-        if (!dragging) return;
-        tx = startTx + (e.clientX - startX);
-        ty = startTy + (e.clientY - startY);
-        apply();
-      });
-
-      function stopDrag(e) {
-        if (!dragging) return;
-        dragging = false;
-        term.classList.remove('is-dragging');
-        try {
-          bar.releasePointerCapture(e.pointerId);
-        } catch (err) {}
-        apply();
-        save();
-      }
-
-      bar.addEventListener('pointerup', stopDrag);
-      bar.addEventListener('pointercancel', stopDrag);
-
-      if (handle) {
-        handle.addEventListener('pointerdown', function (e) {
-          if (!desktop.matches) return;
-          if (e.pointerType === 'mouse' && e.button !== 0) return;
-          resizing = true;
-          startX = e.clientX;
-          startY = e.clientY;
-          startW = visual.getBoundingClientRect().width;
-          startH = visual.getBoundingClientRect().height;
-          term.classList.add('is-resizing');
-          try {
-            handle.setPointerCapture(e.pointerId);
-          } catch (err) {}
-          e.preventDefault();
-          e.stopPropagation();
-        });
-
-        handle.addEventListener('pointermove', function (e) {
-          if (!resizing) return;
-          var hr = hero.getBoundingClientRect();
-          var vr = visual.getBoundingClientRect();
-          var maxW = Math.min(520, Math.max(240, vr.right - hr.left));
-          var maxH = Math.min(560, Math.max(300, hr.bottom - vr.top));
-          var w = clamp(startW + (e.clientX - startX), 240, maxW);
-          var h = clamp(startH + (e.clientY - startY), 300, maxH);
-          setSize(w, h);
-        });
-
-        function stopResize(e) {
-          if (!resizing) return;
-          resizing = false;
-          term.classList.remove('is-resizing');
-          try {
-            handle.releasePointerCapture(e.pointerId);
-          } catch (err) {}
-          measure();
-          apply();
-          save();
-        }
-
-        handle.addEventListener('pointerup', stopResize);
-        handle.addEventListener('pointercancel', stopResize);
-      }
-
-      bar.addEventListener('dblclick', function () {
-        if (!desktop.matches) return;
-        tx = 0;
-        ty = 0;
-        visual.style.width = '';
-        visual.style.height = '';
-        term.style.transform = '';
-        var r = visual.getBoundingClientRect();
-        tw = r.width;
-        th = r.height;
-        try {
-          localStorage.removeItem(key);
-        } catch (err) {}
-        measure();
-      });
-
-      function onViewportChange() {
-        if (desktop.matches) {
-          initSize();
-          measure();
-          apply();
-        } else {
-          term.style.transform = '';
-          visual.style.width = '';
-          visual.style.height = '';
-        }
-      }
-
-      window.addEventListener('resize', onViewportChange);
-
-      load();
-      if (desktop.matches) {
-        initSize();
-        measure();
-        apply();
-      }
-    })();
-  </script>
   <script src="assets/transition.js" defer></script>
 </body>
 </html>
